@@ -1,26 +1,13 @@
 # L’Odyssée de l’ETP •°
 
-CPTS Lamballe — L’art de naviguer ensemble.
+CPTS Lamballe — récit pédagogique interactif pour la synthèse de la formation ETP de 40 heures.
 
-Jeu d’aventure pédagogique vidéoprojeté pour synthétiser la formation de 40 heures en ETP.
+## Version narrative
 
-## Principe
+Neuf chapitres. Captain ETP raconte à la première personne une traversée fictive. Chaque chapitre alterne un épisode, une seule question de réflexion en sous-groupes puis en plénière, et un retour d’expérience pédagogique. Aucune production écrite, aucun score ni chronomètre. L’évaluation pour décider constitue le fil rouge.
 
-Captain ETP coordonne le voilier ETP CPTS Lamballe. Les professionnels et patients partenaires constituent l’équipage ; les profils de voyageurs permettent de travailler la personnalisation des parcours.
+Le radar stratégique SWOT analyse le voilier et son environnement. Les phares incarnent l’UTEP et le Pôle ETP Bretagne ; la tour de contrôle, l’ARS. Le BEP, les projets de vie, le référentiel, les objectifs, les conducteurs et l’évaluation sont reliés dans le récit.
 
-Chaque épisode alterne histoire immersive, mission en sous-groupes, restitution par les rapporteurs, synthèse collective, révélation pédagogique et reprise de la navigation. Sans chronomètre ni classement.
+## Utilisation
 
-## Métaphore maritime
-
-- Tour de contrôle : ARS.
-- Phares : Pôle ETP Bretagne et UTEP.
-- Radar stratégique, météo, récifs et état du voilier : SWOT interne/externe, facilitants/limitants.
-- Boussole : BEP et projet personnel.
-- Carte marine : référentiel de compétences.
-- Escales : séances éducatives et conducteurs pédagogiques.
-- GPS et instruments de bord : évaluation des acquis, du dispositif et des ressources.
-- Gouvernail : décisions et réajustements.
-
-## Application à développer
-
-HTML/CSS/JavaScript monofichier (`index.html`), sans dépendances externes, format vidéoprojection 16:9. Fil rouge : évaluer pour décider et articuler la totalité de la démarche ETP, jusqu’à une feuille de route collective pour la CPTS.
+Ouvrir index.html (CSS et JS dans le même dossier). Plein écran et navigation gauche/droite. Reprise locale de la position de lecture. Aucun service externe ni collecte de données.
