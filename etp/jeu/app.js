@@ -2,11 +2,13 @@
 const chapters=[
   {
     "title": "Le rêve d’un équipage",
-    "story": "Nous venions de terminer nos 40 heures de formation. Sur le quai de Lamballe, nous avions une belle énergie et mille idées d’ateliers. Certains voulaient partir immédiatement. Une patiente partenaire nous a demandé : « Mais savons-nous qui souhaite embarquer, et pour aller où ? »",
-    "question": "Pour qui et pour quoi embarquer ?",
+    "story": [
+      "Tout a commencé un matin, sur le quai. Notre voilier, baptisé ETP CPTS, était prêt. Professionnels de santé et patients partenaires venaient de terminer leur préparation. Chacun avait envie de prendre le large, avec ses propres idées d’ateliers.",
+      "« Commençons par l’alimentation ! », lança un équipier. « Ou par l’activité physique ! » Une patiente partenaire, qui nous écoutait, posa une question embarrassante : « Et si vous alliez d’abord rencontrer les personnes que vous voulez embarquer ? »"
+    ],
     "answer": [
-      "Cette question nous a arrêtés net. Nous avons écouté des habitants vivant avec une maladie chronique, des professionnels et les partenaires du territoire. Nous avons découvert des besoins différents de ceux que nous imaginions, ainsi que des offres déjà existantes.",
-      "Au lieu de tout lancer, nous avons choisi une première expérimentation modeste, à construire avec les personnes concernées. Nous avons aussi vérifié le cadre approprié : action éducative ciblée ou programme ETP."
+      "Nous avons laissé les voiles repliées quelques jours. En rencontrant les habitants et les acteurs du territoire, nous avons découvert des offres déjà existantes et des besoins que nous n’avions pas anticipés.",
+      "Nous avons choisi une première expérimentation à taille humaine, co-construite avec les personnes concernées, en vérifiant le cadre adapté : action éducative ciblée ou programme ETP. Ce premier choix est né d’une évaluation des besoins et de la faisabilité."
     ],
     "key": "Évaluer les besoins et les ressources avant d’agir permet de choisir une offre pertinente.",
     "concept": "Diagnostic territorial · Coconstruction · Pertinence · Faisabilité",
@@ -54,15 +56,22 @@ const chapters=[
           "Une action éducative centrée sur la reprise d’activités, si le besoin est confirmé."
         ]
       ]
-    }
+    },
+    "questions": [
+      "Chez nous, qui risque de rester à quai ?",
+      "Partir de nos idées ou des besoins exprimés ?",
+      "Comment savoir si notre offre serait utile ?"
+    ]
   },
   {
     "title": "Le vent qui change tout",
-    "story": "Une structure nous a offert une salle. Quelle chance ! Mais elle était loin de certaines communes. Nos équipiers étaient motivés, leurs agendas beaucoup moins disponibles. Le même vent qui gonflait nos voiles semblait nous éloigner de certains voyageurs.",
-    "question": "Qu’est-ce qui pourrait nous aider ou nous freiner ?",
+    "story": [
+      "Enfin, le vent s’est levé ! Une structure nous proposait une salle gratuitement. Nous pensions avoir trouvé notre port d’attache. Mais une équipière a sorti la carte : le lieu était éloigné de plusieurs communes. Un autre avait beau être motivé, il ne pouvait libérer ses mercredis.",
+      "J’ai regardé nos voiles. Un vent porteur ne sert à rien si l’équipage ne peut pas les hisser. Parfois, le même vent nous rapproche d’une côte tout en nous éloignant d’une autre."
+    ],
     "answer": [
-      "Nous avons activé notre radar stratégique. À bord : des forces, comme nos compétences et notre motivation, mais aussi des faiblesses, comme notre manque de temps et d’expérience. Autour de nous : des opportunités, comme la salle, et des menaces, comme les difficultés de mobilité.",
-      "Nous avons croisé ces facteurs. La salle devenait intéressante si nous pouvions diversifier les lieux et partager les tâches. Nous avons décidé d’observer qui pouvait réellement accéder aux séances avant de développer l’offre."
+      "Nous avons observé notre bateau et son environnement. Nos forces : compétences et envie de coopérer. Nos faiblesses : peu d’expérience et de temps. Nos opportunités : une salle, des partenaires. Nos menaces : les déplacements difficiles et les contraintes du territoire.",
+      "Plutôt que refuser ou accepter la salle sans réfléchir, nous avons exploré des lieux alternés et une répartition des rôles. Nous avons décidé de suivre l’accès réel aux séances et la charge des équipiers. C’est cela, louvoyer : croiser les facteurs du SWOT pour choisir une stratégie, puis vérifier si elle fonctionne."
     ],
     "key": "Le SWOT ne prédit pas la traversée. Il aide à ajuster sa stratégie en croisant facteurs internes et externes, facilitants et limitants.",
     "concept": "Radar stratégique · SWOT · Accessibilité · Ressources",
@@ -115,15 +124,22 @@ const chapters=[
           "Limiter le périmètre et vérifier accès et charge avant d’étendre."
         ]
       ]
-    }
+    },
+    "questions": [
+      "Quels sont nos vents porteurs ?",
+      "Quels récifs ou fragilités menacent notre projet ?",
+      "Comment transformer une contrainte en ressource ?"
+    ]
   },
   {
     "title": "Des voyageurs, des horizons",
-    "story": "Les premiers voyageurs sont arrivés. L’un voulait comprendre sa maladie. Une autre n’osait plus sortir avec ses proches. Un troisième jonglait avec ses horaires de travail. Une quatrième disait avoir tout essayé. Nous avions préparé le même parcours pour tous.",
-    "question": "Que devons-nous découvrir chez nos patients ?",
+    "story": [
+      "Les premiers voyageurs sont arrivés. L’un voulait comprendre sa maladie. Un autre jonglait avec son travail et ses soins. Une troisième disait avoir déjà tout essayé. Une voyageuse hésitait : « Je ne pars plus en randonnée, j’ai trop peur qu’il m’arrive quelque chose. »",
+      "Notre liste d’ateliers était prête. Nous étions sur le point de les répartir entre nos escales. Mais la voyageuse ajouta : « Je ne suis pas venue pour suivre des cours. Je voudrais pouvoir repartir avec mes amies. »"
+    ],
     "answer": [
-      "Nous avons sorti notre boussole : le bilan éducatif partagé. Nous avons commencé par écouter ce qu’ils vivaient, comprenaient, faisaient et souhaitaient, leurs émotions, leurs ressources et leurs difficultés. Nous avons vérifié nos hypothèses avec eux, au lieu de décider à leur place.",
-      "La voyageuse inquiète nous a révélé qu’elle voulait surtout retrouver le plaisir de partir en randonnée avec ses amies. Son inquiétude n’était pas un profil figé, mais une situation à comprendre."
+      "Nous avons rangé la liste des ateliers et sorti la boussole : le bilan éducatif partagé. Nous avons écouté le vécu de chacun, ses représentations, ses connaissances, ses émotions, ses expériences, ses ressources et ses contraintes.",
+      "Nous n’avons pas conclu à la place de la voyageuse qu’elle manquait de connaissances ou de confiance : nous avons exploré ces hypothèses avec elle. Le BEP nous a permis de négocier une priorité, et il allait rester révisable tout au long du parcours."
     ],
     "key": "Le BEP permet de partager une compréhension du vécu et de négocier les besoins éducatifs, à partir de ce qui compte pour la personne.",
     "concept": "Trame BEP · Écoute · Représentations · Ressources · Projet personnel",
@@ -176,15 +192,22 @@ const chapters=[
           "Reformuler et valider avec la personne."
         ]
       ]
-    }
+    },
+    "questions": [
+      "Que savons-nous vraiment des personnes accompagnées ?",
+      "Quand nos priorités diffèrent des leurs, que faire ?",
+      "Comment découvrir leurs besoins sans les supposer ?"
+    ]
   },
   {
     "title": "Une carte n’est pas un cap",
-    "story": "Notre voyageuse voulait retrouver ses randonnées. Nous lui avions proposé un objectif : « mieux connaître sa maladie ». Elle nous a regardés : « D’accord, mais comment cela va-t-il m’aider à repartir avec mes amies ? »",
-    "question": "Apprendre quoi, pour mieux vivre quoi ?",
+    "story": [
+      "Je me souviens de notre première carte marine, le référentiel de compétences. Elle était immense ! Nous avions envie de faire découvrir toutes ses routes aux voyageurs. À notre randonneuse, nous avons proposé : « Vous allez mieux connaître votre maladie. »",
+      "Elle a souri : « D’accord, Captain. Mais si je connais mieux ma maladie et que je reste chez moi le dimanche, aurons-nous atteint notre destination ? » Je n’ai pas su répondre tout de suite."
+    ],
     "answer": [
-      "Notre carte marine, le référentiel de compétences, nous aidait à repérer les capacités utiles : s’autosoigner, s’adapter, prendre des décisions. Mais c’était sa destination qui nous guidait.",
-      "Nous avons négocié un objectif plus concret : être capable de préparer une randonnée en identifiant les adaptations nécessaires à sa situation, pour retrouver le plaisir de marcher avec ses amies. Le verbe d’action précisait l’apprentissage ; le « pour » lui donnait du sens."
+      "Nous avons distingué la destination, qui appartenait à la voyageuse, de la compétence qui pouvait l’aider à avancer. Notre référentiel permettait de repérer des capacités d’autosoins et d’adaptation, pas d’imposer une route identique.",
+      "Avec elle, nous avons formulé : être capable de préparer une randonnée en identifiant les adaptations nécessaires à sa situation, pour retrouver le plaisir de marcher avec ses amies. Le verbe d’action précisait l’apprentissage. Le « pour » lui donnait du sens. Nous avons choisi ensemble comment apprécier cette capacité."
     ],
     "key": "Projet personnel → besoin éducatif partagé → compétence → objectif négocié et observable.",
     "concept": "Référentiel · Autosoins et adaptation · Être capable de… pour…",
@@ -227,15 +250,22 @@ const chapters=[
           "Préparer une sortie réaliste et expliquer ses choix ; explorer ensuite leur utilisation au quotidien."
         ]
       ]
-    }
+    },
+    "questions": [
+      "Nos objectifs servent-ils nos priorités ou celles des patients ?",
+      "Que changerait un objectif formulé avec un « pour » ?",
+      "Comment saurions-nous que l’apprentissage est utile ?"
+    ]
   },
   {
     "title": "L’escale qui plaisait à tous",
-    "story": "Nous avions organisé un atelier très apprécié : un jeu, de la bonne humeur et beaucoup d’échanges. Au moment de préparer une vraie randonnée, pourtant, notre voyageuse ne savait toujours pas comment s’y prendre. Nous étions surpris.",
-    "question": "Comment leur permettre de l’apprendre ?",
+    "story": [
+      "À notre première escale, nous avions organisé un magnifique atelier. Des jeux, de belles cartes, des rires ! Les voyageurs nous ont chaleureusement remerciés. J’étais persuadé que nous avions réussi.",
+      "Quelques jours plus tard, la randonneuse m’a confié qu’elle avait renoncé à une sortie : elle ne savait toujours pas comment la préparer. Notre atelier lui avait plu, mais elle n’avait pas encore acquis la capacité qu’elle souhaitait. Quel décalage entre notre impression et son expérience !"
+    ],
     "answer": [
-      "Nous avons repris le conducteur pédagogique. Cette fois, nous avons proposé de préparer concrètement une sortie : choisir ce qu’elle emportait, anticiper des situations et expliquer ses décisions. Nous avons adapté l’activité à ses connaissances, à sa situation et à ses préférences.",
-      "Le conducteur reliait l’objectif, les étapes, les consignes, les moyens, le rôle de l’animateur et l’évaluation. Plutôt que demander seulement si l’atelier avait plu, nous avons observé ce qu’elle pouvait faire, puis prévu d’en reparler après une sortie."
+      "Nous avons repris le conducteur pédagogique à partir de l’objectif. La voyageuse s’est exercée à préparer une sortie fictive, à anticiper des situations et à expliquer ses choix. Les autres voyageurs ont proposé leurs stratégies sans imposer leurs solutions.",
+      "Nous avons organisé l’accueil, l’activité, les consignes, le rôle de l’animateur, les moyens et la synthèse. Nous avons évalué les acquis avec elle dans une nouvelle situation, puis prévu un échange après une vraie sortie. L’évaluation nous a permis de changer notre pédagogie, pas de noter la voyageuse."
     ],
     "key": "L’activité est un moyen. L’objectif indique l’apprentissage ; l’évaluation vérifie ce qui a été appris et peut être mobilisé.",
     "concept": "Conducteur pédagogique · Méthodes actives · Posture éducative · Transfert",
@@ -293,15 +323,22 @@ const chapters=[
           "5 min : prévoir une sortie et convenir d’un retour ultérieur."
         ]
       ]
-    }
+    },
+    "questions": [
+      "Dans nos pratiques, transmettre suffit-il pour apprendre ?",
+      "Une séance appréciée est-elle forcément éducative ?",
+      "Comment vérifier que les acquis servent au quotidien ?"
+    ]
   },
   {
     "title": "Un message de la tour de contrôle",
-    "story": "La tour de contrôle, l’ARS, nous rappelait l’importance de clarifier notre cadre et notre évaluation. Nous avons commencé à imaginer une multitude de questionnaires. Puis un équipier a demandé : « Combien de temps allons-nous passer à renseigner tout cela ? »",
-    "question": "De quelles informations avons-nous besoin pour décider ?",
+    "story": [
+      "Un matin, la radio a grésillé. La tour de contrôle, l’ARS, nous rappelait de clarifier notre cadre de navigation et nos modalités d’évaluation. Un équipier est arrivé avec un énorme carnet : « On va tout mesurer ! »",
+      "J’ai imaginé notre voilier couvert de jauges, au point de ne plus voir la mer. Un patient partenaire a demandé : « Si je remplis tous ces questionnaires, qu’est-ce que cela changera pour moi ? »"
+    ],
     "answer": [
-      "Nous avons pensé à nos décisions futures. Pour adapter les horaires, il fallait comprendre l’accès et les absences. Pour améliorer les séances, observer les apprentissages et leurs usages. Pour préserver l’équipe, suivre le temps et les moyens mobilisés.",
-      "Nous avons défini quelques indicateurs, leurs sources, leurs moments de recueil et leur utilisation. Nous avons distingué l’évaluation individuelle, utile au parcours de chacun, de l’évaluation du dispositif, utile à la coordination, en protégeant les informations personnelles."
+      "Nous avons commencé par les décisions que nous devrions prendre : modifier des horaires, revoir une activité, réorienter un parcours ou préserver nos ressources. Ensuite seulement, nous avons choisi les informations utiles à chacune de ces décisions.",
+      "Nous avons distingué l’évaluation individuelle, au service du parcours, et celle du dispositif, au service du pilotage. Nous avons prévu le suivi de l’accès, des apprentissages, des effets dans la vie quotidienne et des moyens. Pour chaque indicateur : une définition, une source, un responsable, un moment et un usage, avec une collecte proportionnée et confidentielle."
     ],
     "key": "Avant de choisir un indicateur, demandons-nous : quelle décision cette information pourrait-elle éclairer ?",
     "concept": "ARS · Processus · Résultats · Indicateurs · Ressources · Confidentialité",
@@ -349,15 +386,22 @@ const chapters=[
           "Tester des horaires alternatifs, comparer accès et charge au cycle suivant."
         ]
       ]
-    }
+    },
+    "questions": [
+      "Chez nous, quelles décisions faudra-t-il pouvoir prendre ?",
+      "Que mesurer au-delà de la satisfaction ?",
+      "Que vaut une information si personne ne l’utilise ?"
+    ]
   },
   {
     "title": "La tempête des chiffres",
-    "story": "Vingt voyageurs avaient embarqué. Huit avaient interrompu leur parcours. Parmi les douze restants, neuf sur dix répondants se disaient satisfaits. Six personnes sur dix évaluées avaient atteint leur objectif. Et nous avions consacré 60 heures au lieu des 40 prévues.",
-    "question": "Qu’est-ce qui nous ferait changer de cap ?",
+    "story": [
+      "La mer s’est brusquement assombrie. Sur vingt voyageurs ayant embarqué, huit avaient interrompu leur parcours. Parmi les douze restants, neuf sur dix répondants étaient satisfaits. Six personnes sur dix évaluées avaient atteint leur objectif. Et nous avions consacré 60 heures au lieu des 40 prévues.",
+      "« C’est un succès ! », a dit un équipier en regardant la satisfaction. « C’est un naufrage ! », a répondu un autre en voyant les heures. Tous deux avaient des chiffres. Pourtant, aucun ne voyait toute la situation."
+    ],
     "answer": [
-      "Nous avons résisté à la tentation de crier victoire ou de parler d’échec. Neuf personnes satisfaites sur dix répondants, ce n’était pas neuf sur dix inscrits. Nous ignorions les raisons des interruptions et les effets pour les personnes non évaluées.",
-      "En écoutant les voyageurs qui souhaitaient en parler et les équipiers, nous avons découvert des contraintes d’horaires et de déplacements. Nous avons décidé d’expérimenter des séances mieux réparties et une coordination plus simple, puis de vérifier les effets sur l’accès, les apprentissages et la charge."
+      "Nous avons repris les chiffres sans les mélanger : neuf satisfaits sur dix répondants ne représentent pas tous les inscrits. Six objectifs atteints sur dix évalués ne décrivent pas les autres voyageurs. Une interruption n’est pas automatiquement un échec.",
+      "Des échanges volontaires ont révélé, dans notre histoire, des contraintes d’horaires et de déplacements. Nous avons testé une nouvelle répartition des séances et simplifié la coordination. Puis nous avons suivi l’accès, les apprentissages et la charge. L’évaluation a éclairé une décision ; la décision a créé une nouvelle question d’évaluation."
     ],
     "key": "Les chiffres signalent. Les échanges aident à comprendre. L’équipe décide, puis évalue les effets de sa décision.",
     "concept": "Dénominateurs · Données manquantes · Analyse qualitative · Réajustement",
@@ -405,25 +449,32 @@ const chapters=[
           "Comparer participation, apprentissages et charge réelle ; discuter les retours."
         ]
       ]
-    }
+    },
+    "questions": [
+      "Avec ces chiffres, poursuivrions-nous ou changerions-nous de cap ?",
+      "Qu’ignorons-nous avant de décider ?",
+      "Chez nous, quels signaux justifieraient un ajustement ?"
+    ]
   },
   {
     "title": "Deux phares dans le brouillard",
-    "story": "Malgré nos ajustements, certaines questions demeuraient. Comment améliorer nos BEP ? Comment partager nos outils ? Comment éviter de réinventer ce qui existait déjà ? Dans le brouillard, deux phares se sont allumés : l’UTEP et le Pôle ETP Bretagne.",
-    "question": "Qui pourrait nous aider, et comment ?",
+    "story": [
+      "Après la tempête, le brouillard s’est installé. Nous hésitions sur notre trame BEP, sur nos outils et sur la manière de coopérer avec les autres équipes. Nous avions passé plusieurs soirées à inventer des documents qui existaient peut-être déjà.",
+      "Puis deux lumières ont percé la brume : le phare de l’UTEP et celui du Pôle ETP. Nous avons compris que nous pouvions demander de l’aide sans renoncer à tenir notre propre gouvernail."
+    ],
     "answer": [
-      "Nous avons cherché un appui de proximité auprès de l’UTEP et des ressources, des échanges d’expérience et du réseau auprès du Pôle ETP Bretagne, selon leurs missions effectives. Pour les questions de cadre et de déclaration, nous savions que la tour de contrôle ARS était notre interlocuteur.",
-      "Les phares ne tenaient pas notre gouvernail. Ils nous aidaient à voir plus loin, à améliorer nos pratiques et à construire une coopération durable."
+      "Nous avons identifié nos besoins avant de solliciter des partenaires : appui méthodologique de proximité auprès de l’UTEP, ressources et échanges auprès du Pôle ETP, selon leurs missions et leur disponibilité sur notre territoire. Pour le cadre applicable, la tour de contrôle ARS restait un interlocuteur.",
+      "Nous avons aussi appris à associer patients partenaires, associations, collectivités et autres équipes éducatives. Chaque coopération devait répondre à un besoin précis. Les phares éclairaient notre route ; nous restions responsables de nos décisions."
     ],
     "key": "Savoir mobiliser les ressources du territoire fait partie du pilotage collectif.",
-    "concept": "UTEP · Pôle ETP Bretagne · ARS · Partenariats · Analyse de pratiques",
+    "concept": "UTEP · Pôle ETP · ARS · Partenariats · Analyse de pratiques",
     "weather": "fog",
     "tool": {
       "title": "La cartographie des appuis",
       "metaphor": "Les phares et la tour de contrôle",
       "purpose": "Trouver le bon interlocuteur pour chaque difficulté, plutôt que tout inventer seuls.",
       "how": "Partir d’un besoin précis, identifier un partenaire et ses missions effectives, formuler une demande concrète et prévoir une suite.",
-      "example": "Pour améliorer le BEP, demander un appui méthodologique à l’UTEP. Pour des ressources et échanges, solliciter le Pôle ETP Bretagne. Pour clarifier le cadre applicable, se tourner vers l’ARS.",
+      "example": "Pour améliorer le BEP, demander un appui méthodologique à l’UTEP. Pour des ressources et échanges, solliciter le Pôle ETP. Pour clarifier le cadre applicable, se tourner vers l’ARS.",
       "fields": [
         [
           "Besoin d’appui",
@@ -456,15 +507,22 @@ const chapters=[
           "À apprécier lors de la prochaine réunion."
         ]
       ]
-    }
+    },
+    "questions": [
+      "Qu’essayons-nous de résoudre seuls alors que des appuis existent ?",
+      "Pour quelles difficultés demanderions-nous de l’aide ?",
+      "Avec qui pourrions-nous mutualiser nos ressources ?"
+    ]
   },
   {
     "title": "Le retour au port",
-    "story": "Notre voyageuse avait repris certaines randonnées, à son rythme. D’autres avaient trouvé de nouvelles manières de vivre avec leur maladie. Tous n’avaient pas atteint le même cap. Notre équipage avait lui aussi changé. Nous avions appris à observer, à écouter et à ajuster nos voiles.",
-    "question": "Par quoi commencer chez nous ?",
+    "story": [
+      "Au terme de la traversée, la randonneuse nous a envoyé un message : elle avait repris quelques sorties avec ses amies. Un autre voyageur avait trouvé une façon de préserver ses activités professionnelles. D’autres étaient encore en chemin, et certains avaient choisi une autre route.",
+      "Notre voilier n’était plus tout à fait le même. Les équipiers se connaissaient mieux, les outils avaient changé et notre enthousiasme était devenu plus réaliste. Sur le quai, une nouvelle équipe nous a demandé : « Si vous recommenciez demain, que feriez-vous ? »"
+    ],
     "answer": [
-      "Nous ne chercherions plus à construire d’emblée le programme parfait. Nous partirions d’un besoin vérifié, d’une équipe disponible et d’une offre réalisable. Nous écouterions chaque voyageur, négocierions ses objectifs et choisirions les activités en fonction des apprentissages attendus.",
-      "Nous garderions des instruments simples pour savoir où nous en sommes. Régulièrement, nous nous réunirions avec les personnes concernées : que conserver, modifier, arrêter ou développer ? Et nous fixerions un nouveau rendez-vous pour observer les effets de nos choix."
+      "Nous commencerions petit, mais avec un cap clair : un besoin vérifié, une offre co-construite, une équipe disponible et des ressources réalistes. Nous relierions dès le départ le BEP, les compétences, les objectifs, les séances et leur évaluation.",
+      "Nous fixerions un rendez-vous de pilotage avec les personnes concernées pour décider ensemble : conserver, modifier, arrêter ou développer. Nous ne chercherions plus le programme parfait, mais une démarche capable d’apprendre de ses propres expériences. Notre prochaine traversée commence ici."
     ],
     "key": "Évaluer, ce n’est pas sanctionner la traversée. C’est se donner les moyens de mieux naviguer, ensemble, au service des projets de vie.",
     "concept": "Concevoir → Mettre en œuvre → Évaluer → Décider → Réajuster",
@@ -517,13 +575,18 @@ const chapters=[
           "Réunion à fixer : expérimenter, adapter ou différer."
         ]
       ]
-    }
+    },
+    "questions": [
+      "Quel premier pas serait réaliste pour notre équipe ?",
+      "Que devons-nous préserver pour durer ?",
+      "Quand et sur quels critères déciderons-nous de la suite ?"
+    ]
   }
 ];
 const $=id=>document.getElementById(id);
 const portrait='<svg class="portrait" viewBox="0 0 100 100" role="img" aria-label="Captain ETP"><circle cx="50" cy="50" r="48" fill="#22464d"/><path d="M19 93Q24 68 50 68T81 93" fill="#d8ae75"/><path d="M37 67L50 83 63 67" fill="#f0e2c6"/><path d="M29 36Q30 19 50 19T71 36V52Q69 68 50 73T29 52Z" fill="#dfb68a"/><path d="M29 49Q30 70 50 75T71 49Q60 57 50 57T29 49" fill="#dce2d2"/><path d="M26 36Q24 20 34 15Q52 5 70 18L75 35Z" fill="#f3e7c7"/><path d="M24 33H77L81 40Q50 44 24 40Z" fill="#172f3a"/><circle cx="50" cy="25" r="5" fill="#b38348"/><circle cx="41" cy="48" r="2" fill="#23363a"/><circle cx="59" cy="48" r="2" fill="#23363a"/><path d="M44 59Q50 64 56 59" stroke="#775a44" fill="none" stroke-width="1.7"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key='etp-odyssee-recit-v3',last=1+chapters.length*4;
+const key='etp-odyssee-recit-v4',last=1+chapters.length*4;
 let page=0;
 try{const p=Number(localStorage.getItem(key));if(Number.isInteger(p)&&p>=0&&p<=last)page=p}catch{}
 function speech(paragraphs){return '<div class="story">'+portrait+'<div><div class="speaker">Captain ETP</div><div class="text">'+paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div></div>'}
@@ -536,10 +599,10 @@ function map(i,phase){
 }
 function render(){
  const i=Math.floor((page-1)/4),phase=(page-1)%4,c=chapters[i];let content='',next='';
- if(page===0){content='<p class="eyebrow">Une histoire de navigation collective</p><h1>Il était une fois…<br>L’Odyssée de l’ETP.</h1>'+speech(['Je suis Captain ETP. Je vais vous raconter comment notre équipage de la CPTS Lamballe a appris à naviguer avec les personnes vivant avec une maladie chronique. À chaque escale, je vous poserai une question. Échangez entre vous, puis je vous raconterai ce que nous avons appris et vous montrerai un outil pour votre CPTS.']);next='Embarquer →'}
+ if(page===0){content='<p class="eyebrow">Une histoire de navigation collective</p><h1>Il était une fois…<br>L’Odyssée de l’ETP.</h1>'+speech(['Je suis Captain ETP. Je vais vous raconter comment un équipage de CPTS, tout juste formé à l’ETP, a pris le large vers l’archipel du Mieux vivre avec. À chaque escale, trois questions vous inviteront à réfléchir à votre propre contexte. Puis je vous raconterai ce que nous avons appris et vous présenterai nos instruments de navigation.']);next='Embarquer →'}
  else if(page===last){content='<p class="eyebrow">Fin du récit · Début de votre aventure</p><h1>À vous de prendre le large.</h1><div class="flow">'+['Territoire / SWOT','Offre','BEP / projet de vie','Compétences','Objectifs','Séances','Évaluation','Décisions'].map((v,k)=>(k?'<i>→</i>':'')+'<span>'+v+'</span>').join('')+'<i>↺</i></div><div class="key">Le cap appartient aux voyageurs. Les phares éclairent. La tour de contrôle régule. L’équipage coopère. L’évaluation guide le gouvernail.</div><button class="toolopen" id="downloadAll">Télécharger les neuf fiches vierges</button>';next='Recommencer ↺'}
- else if(phase===0){content='<p class="eyebrow">Chapitre '+(i+1)+' / '+chapters.length+'</p><h2>'+esc(c.title)+'</h2>'+speech([c.story]);next='Et vous ? →'}
- else if(phase===1){content='<p class="eyebrow">Un temps pour réfléchir · '+(i+1)+' / '+chapters.length+'</p><h2 class="question">'+esc(c.question)+'</h2><p class="hint">Échangez en sous-groupes en pensant à votre CPTS. Un rapporteur partagera vos réflexions.</p>';next='Écoutons le Captain →'}
+ else if(phase===0){content='<p class="eyebrow">Chapitre '+(i+1)+' / '+chapters.length+'</p><h2>'+esc(c.title)+'</h2>'+speech(c.story);next='Et vous ? →'}
+ else if(phase===1){content='<p class="eyebrow">Un temps pour réfléchir · '+(i+1)+' / '+chapters.length+'</p><h2 class="debattitle">Et dans votre contexte ?</h2><ol class="debates">'+c.questions.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol><p class="hint">Débattez en sous-groupes. Un rapporteur partage l’essentiel en plénière.</p>';next='Écoutons le Captain →'}
  else if(phase===2){content='<p class="eyebrow">Ce que nous avons appris · '+(i+1)+' / '+chapters.length+'</p><h2>'+esc(c.title)+'</h2>'+speech(c.answer)+'<div class="key">'+esc(c.key)+'</div><p class="concept">'+esc(c.concept)+'</p>';next='Découvrir notre outil →'}
  else{const t=c.tool;content='<p class="eyebrow">Instrument '+(i+1)+' / '+chapters.length+' · '+esc(t.metaphor)+'</p><h2>'+esc(t.title)+'</h2><p class="toolpurpose">'+esc(t.purpose)+'</p><p class="toolhow">'+esc(t.how)+'</p><div class="key"><strong>Exemple :</strong> '+esc(t.example)+'</div><button class="toolopen" id="openTool">Voir la fiche et ses rubriques</button>';next=i===chapters.length-1?'Le mot de la fin →':'Poursuivre la traversée →'}
  $('screen').innerHTML=content;const open=$('openTool'),all=$('downloadAll');if(open)open.onclick=()=>showTool(i);if(all)all.onclick=()=>downloadTemplates();$('screen').classList.remove('enter');void $('screen').offsetWidth;$('screen').classList.add('enter');
@@ -560,7 +623,7 @@ function downloadText(name,text){
 function template(t){return t.title.toUpperCase()+'\n'+t.purpose+'\n'+t.how+'\n\n'+t.fields.map(f=>f[0]+' — '+f[1]+'\n................................................................................\n................................................................................').join('\n\n');}
 function downloadTemplates(index){
  const selected=Number.isInteger(index)?[chapters[index]]:chapters;
- downloadText(Number.isInteger(index)?'outil-etp-'+(index+1)+'.txt':'mallette-navigateur-etp-lamballe.txt','L’ODYSSÉE DE L’ETP — CPTS Lamballe\nFiches de travail modifiables · Ne pas renseigner de données personnelles dans un document partagé.\n\n'+selected.map(c=>template(c.tool)).join('\n\n'+('-'.repeat(60))+'\n\n'));
+ downloadText(Number.isInteger(index)?'outil-etp-'+(index+1)+'.txt':'mallette-navigateur-etp.txt','L’ODYSSÉE DE L’ETP — CPTS\nFiches de travail modifiables · Ne pas renseigner de données personnelles dans un document partagé.\n\n'+selected.map(c=>template(c.tool)).join('\n\n'+('-'.repeat(60))+'\n\n'));
 }
 function showTool(i){
  const t=chapters[i].tool;
