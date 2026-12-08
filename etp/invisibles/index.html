@@ -3,17 +3,138 @@
 <style>
 :root{color-scheme:light;--bg:#f5f4e9;--ink:#17392f;--green:#205c46;--lime:#d8ed9c;--muted:#52665a;--line:#cbd5c2;--white:#fffef8;--gold:#e4b54d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main,footer{width:min(100%,520px);margin:auto;padding:20px}main{min-height:75vh}header,.meta{display:flex;justify-content:space-between;align-items:center;gap:12px}header{margin-bottom:24px}.brand{font-weight:850;font-size:19px;letter-spacing:-.05em}.mini,.note{font-size:13px;color:var(--muted)}.mini{font-weight:650}.eyebrow{font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,11vw,64px);letter-spacing:-.065em;line-height:1.04}h2{font-size:clamp(25px,6.8vw,33px);letter-spacing:-.045em;line-height:1.15}h3{font-size:19px;line-height:1.25}.lead{font-size:18px;color:var(--muted)}.stage{display:grid;gap:16px;animation:arrive .22s ease-out}.art{background:var(--lime);border-radius:26px;display:grid;place-items:center;position:relative;overflow:hidden}.art svg{width:100%;height:145px}.hero svg{height:210px}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button,a,summary{outline-offset:4px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a36a13}.primary,.secondary,.answer{border-radius:17px;padding:15px 16px;min-height:54px;width:100%;font-weight:750;border:1px solid transparent;text-align:center}.primary{background:var(--green);color:white;box-shadow:0 4px 0 #123a2a}.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #123a2a}.secondary{background:transparent;border-color:var(--line);color:var(--ink)}.answer{background:var(--white);border-color:var(--line);text-align:left;display:flex;align-items:center;gap:12px;font-weight:650;box-shadow:0 2px 0 #e1e6d8}.letter{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#e8eddf;color:var(--green);font-size:13px;font-weight:800}.answers,.recap{display:grid;gap:10px}.answer:active{background:#e4efcd}.progress{display:flex;gap:5px;margin:6px 0 4px}.progress span{height:7px;flex:1;background:#dce1d4;border-radius:10px}.progress .done{background:var(--green)}.progress .current{background:var(--gold)}.reward,.summarycard{border:1px solid #b5c98d;background:var(--white);border-radius:22px;padding:19px;display:grid;gap:8px}.stamp{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--lime);font-size:25px;font-weight:900;color:var(--green)}.feedback{border-radius:18px;padding:16px;background:#fff2d6;border:1px solid #e5ce99}.feedback p{margin-top:5px}.collection{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.coin{aspect-ratio:1;border:1px dashed #b5c2b1;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--muted);font-weight:800}.coin.earned{background:var(--lime);border:1px solid #a3bc71;color:var(--green)}.coin.new{animation:pop .4s ease-out}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fact{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;font-size:12px;color:var(--muted)}.fact strong{display:block;color:var(--ink);font-size:28px;line-height:1.2}.summarycard{border-color:var(--line);border-radius:18px;padding:15px}.summarycard p{font-size:14px}.recap{margin-top:12px}.recap div{border-top:1px solid var(--line);padding-top:10px}.recap strong{display:block;font-size:14px}.recap span{font-size:13px;color:var(--muted)}summary{cursor:pointer;font-weight:750}footer{text-align:center;font-size:12px;color:var(--muted);padding-bottom:32px}footer p{margin:5px 0}footer details{text-align:left;margin:18px 0 10px}footer details a{display:block;margin:8px 0}a{color:var(--green);text-underline-offset:3px}.quiet{border:0;background:none;color:var(--green);text-decoration:underline;padding:10px;font-size:14px;min-height:44px}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;left:var(--x);top:22%;width:7px;height:12px;background:var(--c);border-radius:2px;animation:burst .85s ease-out both;animation-delay:var(--d)}.status{font-size:14px;color:var(--green);overflow-wrap:anywhere}.status:empty{display:none}@keyframes burst{0%{opacity:0;transform:translateY(15px)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),115px) rotate(220deg)}}@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.13)}100%{transform:scale(1)}}@keyframes arrive{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}@media(max-width:350px){main{padding:14px}.art svg{height:112px}.hero svg{height:160px}.answer{padding:12px}}
 </style></head><body><main><header><div class="brand">Les Invisibles •°</div><div class="mini">Santé environnementale</div></header><div id="screen"></div><noscript>Ce jeu nécessite JavaScript, sans service externe.</noscript></main>
-<footer><p><a href="https://cpts-penthievre.fr/" target="_blank" rel="noopener noreferrer">CPTS du Penthièvre</a> · Santé environnementale 2027</p><p>Conception et développement : Pierre-Henri Garnier</p><p>Sans compte · Sans suivi d'activité · Sans publicité</p><details><summary>Sources et objectifs éducatifs</summary><p>Objectifs : repérer des sources potentielles d'exposition, choisir des gestes adaptés, transmettre un message fiable. Les réponses renseignent sur la compréhension en situation simulée, pas sur les expositions réelles. En cas de maladie chronique, discutez des adaptations utiles avec votre soignant. Ne modifiez pas un traitement de votre propre initiative.</p><a href="https://www.ameli.fr/assure/sante/themes/perturbateurs-endocriniens-sante/perturbateurs-endocriniens-comment-les-eviter" target="_blank" rel="noopener noreferrer">Assurance maladie — Limiter les expositions aux perturbateurs endocriniens</a><a href="https://www.anses.fr/fr/article/perturbateurs-endocriniens-defi-scientifique" target="_blank" rel="noopener noreferrer">Anses — Les perturbateurs endocriniens, un défi scientifique</a><a href="https://www.ameli.fr/assure/sante/themes/sante-et-environnement/sante-pollutions-et-autres-contaminants" target="_blank" rel="noopener noreferrer">Assurance maladie — Santé, pollutions et autres contaminants</a><p>Certains polluants sont des perturbateurs endocriniens, mais pas tous. Ces gestes limitent certaines expositions sans garantir une protection totale. Le logement, les conditions de travail et les politiques publiques jouent également un rôle.</p></details></footer>
+<footer><p><a href="https://cpts-penthievre.fr/" target="_blank" rel="noopener noreferrer">CPTS du Penthièvre</a> · Santé environnementale 2027</p><p>Conception et développement : Pierre-Henri Garnier</p><p>Sans compte · Sans suivi d'activité · Sans publicité</p><details><summary>Sources et objectifs éducatifs</summary><p>Objectifs : repérer des sources potentielles d'exposition, choisir des gestes adaptés, transmettre un message fiable. Les réponses renseignent sur la compréhension en situation simulée, pas sur les expositions réelles. En cas de maladie chronique, discutez des adaptations utiles avec votre soignant. Ne modifiez pas un traitement de votre propre initiative.</p><a href="https://www.ameli.fr/assure/sante/themes/perturbateurs-endocriniens-sante/perturbateurs-endocriniens-comment-les-eviter" target="_blank" rel="noopener noreferrer">Assurance maladie — Limiter les expositions aux perturbateurs endocriniens</a><a href="https://www.anses.fr/fr/article/perturbateurs-endocriniens-defi-scientifique" target="_blank" rel="noopener noreferrer">Anses — Les perturbateurs endocriniens, un défi scientifique</a><a href="https://www.ameli.fr/assure/sante/themes/sante-et-environnement/sante-pollutions-et-autres-contaminants" target="_blank" rel="noopener noreferrer">Assurance maladie — Santé, pollutions et autres contaminants</a><a href="https://www.anses.fr/fr/article/evaluation-des-dangers-de-composes-de-la-famille-des-bisphenols" target="_blank" rel="noopener noreferrer">Anses — Substituts du bisphénol A</a><a href="https://www.anses.fr/fr/article/manger-du-poisson-pourquoi-comment" target="_blank" rel="noopener noreferrer">Anses — Manger du poisson, pourquoi et comment ?</a><a href="https://www.anses.fr/fr/article/agir-pour-ameliorer-la-qualite-de-l-air-interieur" target="_blank" rel="noopener noreferrer">Anses — Améliorer la qualité de l’air intérieur</a><p>Certains polluants sont des perturbateurs endocriniens, mais pas tous. Ces gestes limitent certaines expositions sans garantir une protection totale. Le logement, les conditions de travail et les politiques publiques jouent également un rôle.</p></details></footer>
 <script>
 "use strict";
 const missions=[
-{area:"Dans mon quotidien",icon:"eye",q:"Un produit ne sent rien. Peut-il quand même contenir des substances qui perturbent les hormones ?",a:["Non, je les sentirais.","Oui, certaines expositions sont imperceptibles.","Non, si le produit est naturel."],correct:1,skill:0,title:"L'invisible existe",key:"L'absence d'odeur ne garantit pas l'absence de polluants.",why:"Certains polluants passent dans l'organisme par l'air, les aliments ou la peau. Les perturbateurs endocriniens peuvent interférer avec les hormones. On ne peut pas les reconnaître à l'odeur.",praise:"Bien vu ! Vous avez déjoué un Invisible."},
-{area:"Dans ma cuisine",icon:"bowl",q:"Vous réchauffez des restes dans une boîte en plastique. Quel geste privilégier ?",a:["Les mettre dans une assiette en céramique adaptée au micro-ondes.","Jeter les restes et acheter un autre repas.","Ajouter un peu d'eau dans la boîte."],correct:0,skill:1,title:"Je chauffe autrement",key:"Pour réchauffer mes plats, je privilégie le verre ou la céramique adaptés.",why:"La chaleur peut favoriser la migration de certaines substances depuis des matériaux plastiques vers les aliments. Une assiette que vous possédez déjà suffit.",praise:"Bravo ! Un geste protecteur sans achat."},
-{area:"Dans ma salle de bain",icon:"drop",q:"Quelle situation peut multiplier les expositions à des substances présentes dans les cosmétiques ?",a:["Se laver les mains avec de l'eau et du savon.","Utiliser une serviette propre.","Superposer plusieurs produits parfumés chaque jour."],correct:2,skill:0,title:"Je repère le superflu",key:"Multiplier les produits peut multiplier les occasions d'exposition.",why:"Certains cosmétiques contiennent des substances préoccupantes. Limiter les produits non nécessaires et préférer des formules simples peut aider. Gardez les soins utiles ou prescrits.",praise:"Excellent ! Vous repérez les sources évitables."},
-{area:"Dans mon logement",icon:"wind",q:"Votre salon sent le renfermé. Quel est le meilleur premier réflexe ?",a:["Allumer une bougie parfumée.","Ouvrir les fenêtres quelques minutes, si l'air extérieur le permet.","Vaporiser un désodorisant."],correct:1,skill:1,title:"Je renouvelle mon air",key:"J'aère régulièrement plutôt que de masquer les odeurs.",why:"L'aération aide à évacuer certains polluants intérieurs. Les parfums d'ambiance peuvent en ajouter. En général, aérez matin et soir, en tenant compte des alertes locales de pollution.",praise:"Excellent réflexe ! De l'air, pas un achat."},
-{area:"Dans mon assiette",icon:"leaf",q:"Vous voulez limiter certaines expositions alimentaires sans augmenter votre budget. Que choisissez-vous ?",a:["Varier les aliments, laver les fruits et légumes à l'eau.","Renoncer aux fruits et légumes non bio.","Acheter une cure détox."],correct:0,skill:1,title:"Je varie mon assiette",key:"Je diversifie mon alimentation et je lave fruits et légumes.",why:"La diversité évite de répéter certaines expositions alimentaires. Le lavage retire une partie des résidus en surface, pas tous. Les fruits et légumes restent bénéfiques, même non bio.",praise:"Bien joué ! Santé et budget peuvent aller ensemble."},
-{area:"Avec mes proches",icon:"chat",q:"Un ami pense devoir jeter tous ses objets en plastique pour rester en bonne santé. Quel message lui transmettre ?",a:["Oui, il faut tout remplacer immédiatement.","Un produit détox permettra d'annuler les expositions.","Il peut commencer par quelques gestes simples, sans tout racheter."],correct:2,skill:2,title:"J'agis sans tout changer",key:"Des gestes réalistes valent mieux que la recherche du risque zéro.",why:"On ne maîtrise pas toutes ses expositions. Prioriser des changements accessibles et renouveler le matériel progressivement est plus réaliste. La santé environnementale est aussi collective.",praise:"Félicitations ! Vous savez transmettre un message utile."}];
-const goals=["Réchauffer mes repas dans du verre ou de la céramique adaptés.","Aérer régulièrement mon logement.","Limiter les produits parfumés non nécessaires.","Varier mes repas et laver mes fruits et légumes.","En parler à mon professionnel de santé.","Je préfère y réfléchir."];
+  {
+    "area": "Dans ma cuisine",
+    "icon": "bowl",
+    "q": "Votre boîte porte les mentions « sans BPA » et « micro-ondes ». Que privilégier pour limiter les expositions lors du réchauffage ?",
+    "a": [
+      "Utiliser la boîte en respectant sa notice.",
+      "Transvaser dans une assiette en verre ou céramique adaptée.",
+      "Remplacer la boîte par un modèle en plastique neuf."
+    ],
+    "correct": 1,
+    "skill": 1,
+    "title": "Sans BPA ne veut pas dire sans risque",
+    "key": "Pour les aliments chauds, je privilégie le verre ou la céramique adaptés.",
+    "why": "La mention « sans BPA » ne renseigne pas sur tous les autres composés. Certains substituts suscitent aussi des préoccupations. La chaleur peut favoriser la migration de substances depuis le plastique.",
+    "hints": [
+      "La notice indique un usage prévu, mais ne garantit pas l'absence de migration.",
+      "",
+      "Un plastique neuf n'est pas nécessairement exempt de substances préoccupantes."
+    ],
+    "praise": "Bien joué ! Vous avez dépassé la promesse de l'étiquette."
+  },
+  {
+    "area": "Dans mon logement",
+    "icon": "eye",
+    "q": "Vous ne sentez aucune odeur dans une pièce équipée de meubles et d'un sol en PVC. Où des substances préoccupantes peuvent-elles néanmoins se retrouver ?",
+    "a": [
+      "Dans l'air, mais pas dans la poussière.",
+      "Dans la poussière, uniquement si les meubles sont abîmés.",
+      "Dans l'air et dans la poussière, même sans odeur."
+    ],
+    "correct": 2,
+    "skill": 0,
+    "title": "La poussière n'est pas anodine",
+    "key": "J'aère et je dépoussière sans disperser les poussières.",
+    "why": "Des substances issues de certains matériaux peuvent rejoindre l'air et les poussières. Certaines, comme des phtalates, présentent des propriétés de perturbation endocrinienne. Un chiffon humide et l'aération sont utiles.",
+    "hints": [
+      "Pensez aussi aux substances qui se déposent sur les surfaces.",
+      "L'usure visible n'est pas nécessaire pour que des substances soient libérées.",
+      ""
+    ],
+    "praise": "Excellent ! Vous avez repéré une exposition souvent oubliée."
+  },
+  {
+    "area": "Dans ma salle de bain",
+    "icon": "drop",
+    "q": "Vous souhaitez limiter certaines expositions en gardant une routine d'hygiène adaptée. Quelle stratégie privilégier ?",
+    "a": [
+      "Choisir des produits nécessaires, simples et sans parfum quand c'est possible.",
+      "Remplacer tous les produits par leurs versions « naturelles » parfumées.",
+      "Choisir surtout des produits portant la mention « sans parabènes »."
+    ],
+    "correct": 0,
+    "skill": 1,
+    "title": "Je regarde au-delà des mentions",
+    "key": "Je privilégie les produits utiles et simples plutôt que les promesses commerciales.",
+    "why": "Une mention « naturelle » ou « sans parabènes » n'exclut pas toutes les substances préoccupantes. Limiter les produits superflus réduit les occasions d'exposition. Je conserve mes soins nécessaires ou prescrits.",
+    "hints": [
+      "",
+      "L'origine naturelle d'un ingrédient ne garantit pas son innocuité.",
+      "L'absence d'une famille de substances ne renseigne pas sur tous les autres ingrédients."
+    ],
+    "praise": "Bravo pour votre esprit critique !"
+  },
+  {
+    "area": "Dans mon logement",
+    "icon": "wind",
+    "q": "En hiver, vous disposez d'une ventilation mécanique (VMC). Comment améliorer la qualité de l'air sans trop refroidir le logement ?",
+    "a": [
+      "Laisser une fenêtre entrouverte toute la journée.",
+      "Garder les fenêtres fermées et laisser uniquement fonctionner la VMC.",
+      "Garder la ventilation dégagée et ouvrir largement dix minutes matin et soir."
+    ],
+    "correct": 2,
+    "skill": 1,
+    "title": "Je ventile ET j'aère",
+    "key": "Même en hiver, je combine ventilation et aération régulière.",
+    "why": "La ventilation renouvelle l'air en continu. Ouvrir les fenêtres brièvement aide à évacuer les polluants accumulés. Aérez aux moments où l'air extérieur est le moins pollué et adaptez en cas d'alerte.",
+    "hints": [
+      "Une ouverture prolongée peut refroidir inutilement le logement. Pensez à une aération courte.",
+      "La ventilation est utile, mais elle ne dispense pas de renouveler rapidement l'air en ouvrant les fenêtres.",
+      ""
+    ],
+    "praise": "Excellent arbitrage entre santé et énergie !"
+  },
+  {
+    "area": "Dans mon assiette",
+    "icon": "leaf",
+    "q": "Vous mangez du poisson deux fois par semaine, toujours du thon. Quelle adaptation permet de conserver ses bénéfices tout en limitant certaines expositions ?",
+    "a": [
+      "Garder le thon, mais le choisir bio dès que possible.",
+      "Varier les espèces et les provenances, avec un poisson gras par semaine.",
+      "Remplacer systématiquement le poisson par des compléments d'oméga-3."
+    ],
+    "correct": 1,
+    "skill": 0,
+    "title": "Je diversifie pour mieux me protéger",
+    "key": "Je varie les espèces de poissons et leurs provenances.",
+    "why": "Les poissons ont des atouts nutritionnels, mais leurs teneurs en contaminants (mercure, PCB notamment) varient. L'Anses recommande deux portions par semaine, dont un poisson gras, en diversifiant espèces et provenances. Des précautions spécifiques existent pour les femmes enceintes et les enfants.",
+    "hints": [
+      "Le label bio ne garantit pas l'absence de contaminants environnementaux.",
+      "",
+      "Les compléments ne remplacent pas automatiquement les bénéfices nutritionnels du poisson."
+    ],
+    "praise": "Bien vu ! Vous conciliez nutrition et santé environnementale."
+  },
+  {
+    "area": "Avec mes proches",
+    "icon": "chat",
+    "q": "Un ami atteint de diabète vous demande si les perturbateurs endocriniens sont responsables de sa maladie. Que lui répondez-vous ?",
+    "a": [
+      "Certaines expositions peuvent contribuer au risque, sans expliquer à elles seules ton diabète.",
+      "Si tu as été exposé longtemps, c'est probablement la cause principale.",
+      "On ne peut pas prouver la cause chez toi, donc agir sur les expositions n'a pas d'intérêt."
+    ],
+    "correct": 0,
+    "skill": 2,
+    "title": "Je transmets sans culpabiliser",
+    "key": "Je peux limiter certaines expositions sans attribuer ma maladie à une cause unique.",
+    "why": "Des liens entre certains perturbateurs endocriniens et des troubles métaboliques sont étudiés. Le diabète a de multiples déterminants. Réduire certaines expositions complète les soins habituels, sans les remplacer. Les actions collectives comptent aussi.",
+    "hints": [
+      "",
+      "La durée d'exposition ne suffit pas à établir la cause individuelle d'une maladie.",
+      "L'incertitude sur une cause individuelle n'empêche pas de prendre des précautions raisonnables."
+    ],
+    "praise": "Félicitations ! Vous savez informer sans inquiéter ni culpabiliser."
+  }
+];
+const goals=["Réchauffer mes repas dans du verre ou de la céramique adaptés.","Aérer dix minutes matin et soir, sans boucher la ventilation.","Limiter les produits parfumés non nécessaires.","Varier les espèces et provenances des poissons que je mange.","En parler à mon professionnel de santé.","Je préfère y réfléchir."];
 const paths={eye:'<path d="M37 70Q100 8 163 70Q100 132 37 70Z"/><circle cx="100" cy="70" r="20"/><circle cx="100" cy="70" r="7" fill="#205c46"/><path d="M45 32l-8-12m126 12 8-12M100 18V7"/>',bowl:'<path d="M40 77h120c-6 28-25 43-60 43S46 105 40 77Z"/><path d="M29 77h142M76 59q-12-10 0-22t0-22m24 44q-12-10 0-22t0-22m24 44q-12-10 0-22t0-22"/>',drop:'<path d="M100 16C78 47 57 70 57 91a43 43 0 0 0 86 0c0-21-21-44-43-75Z"/><path d="M76 94q3 15 18 19M155 30v22m-11-11h22"/>',wind:'<path d="M22 49h111q25 0 25-18t-19-18q-16 0-18 15M18 72h151q20 0 20 17t-18 17q-16 0-17-12M40 94h59q22 0 22 17t-16 17"/>',leaf:'<path d="M100 124V80M100 88C38 91 23 62 26 26c47-2 76 16 74 62ZM100 74c2-42 32-64 75-62 0 43-28 68-75 62ZM50 47l50 41m46-49-46 35"/>',chat:'<path d="M28 28h104a16 16 0 0 1 16 16v43a16 16 0 0 1-16 16H85l-30 20v-20H44a16 16 0 0 1-16-16Z"/><path d="M65 64h0m23 0h0m23 0h0" stroke-width="8"/><path d="M158 53h10a13 13 0 0 1 13 13v37a13 13 0 0 1-13 13h-13v13l-19-13h-20"/>',shield:'<path d="M100 12 155 32v40c0 34-28 54-55 65-27-11-55-31-55-65V32Z"/><path d="m75 73 18 18 34-39" stroke-width="7"/>',home:'<path d="M25 67 100 13l75 54M42 59v68h116V59M84 127V86h32v41M57 69h18v18H57m68-18h18v18h-18"/><circle cx="100" cy="48" r="10"/>'};
 const screen=document.getElementById("screen");let idx=0,earned=[],first=[],attempted=false,goal="",phase="home";
 function confetti(){return '<div class="confetti" aria-hidden="true">'+Array.from({length:16},(_,i)=>'<i style="--x:'+(8+i*5.7)+'%;--c:'+['#e4b54d','#205c46','#86ac54','#b6d6c6'][i%4]+';--d:'+(i%4)*.04+'s;--dx:'+((i%5-2)*12)+'px"></i>').join('')+'</div>'}
@@ -23,9 +144,9 @@ function progress(){return '<div><div class="meta"><span class="eyebrow">Défi '
 function coins(){return '<div class="collection" aria-label="'+earned.length+' messages sur 6">'+missions.map((m,i)=>'<span class="coin '+(earned.includes(i)?'earned ':'')+(earned.includes(i)&&i===idx?'new':'')+'" title="'+(earned.includes(i)?m.title:'Message à découvrir')+'">'+(earned.includes(i)?'✓':i+1)+'</span>').join('')+'</div>'}
 function home(){phase="home";idx=0;earned=[];first=[];attempted=false;goal="";show('<span class="eyebrow">Le mini-jeu de santé environnementale</span>'+art("home",true)+'<h1 id="heading">Les Invisibles<span style="color:#70984a"> •°</span></h1><p class="lead">Certains polluants se cachent dans notre quotidien. Apprenez à les repérer et découvrez des gestes simples, sans tout changer.</p><div class="facts"><div class="fact"><strong>5</strong>minutes</div><div class="fact"><strong>6</strong>défis</div><div class="fact"><strong>6</strong>messages clés</div></div><button class="primary" data-act="start">Je pars en mission →</button><p class="note">Sans chrono, sans note, à votre rythme.</p>')}
 function question(hint=""){phase="question";const m=missions[idx];show(progress()+art(m.icon)+'<span class="eyebrow">'+m.area+'</span><h2 id="heading">'+m.q+'</h2>'+(hint?'<div class="feedback" role="status"><strong>Une découverte vous attend !</strong><p>'+hint+'</p><p class="note">Retentez votre chance.</p></div>':'')+'<div class="answers">'+m.a.map((a,i)=>'<button class="answer" data-answer="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+a+'</span></button>').join('')+'</div>'+coins())}
-function answer(n){if(phase!=="question")return;const m=missions[idx];if(!attempted){first[idx]=n===m.correct;attempted=true}if(n!==m.correct){question(m.why);return}earned.push(idx);phase="reward";show(progress()+art("shield",false,true)+'<span class="eyebrow">Petite victoire '+earned.length+' / 6</span><h2 id="heading">'+(first[idx]?m.praise:"Bravo, vous avez trouvé !")+'</h2><div class="reward"><span class="stamp" aria-hidden="true">✓</span><span class="eyebrow">Message clé gagné</span><h3>'+m.title+'</h3><p><strong>'+m.key+'</strong></p><p class="note">'+m.why+'</p></div>'+coins()+'<button class="primary" data-act="next">'+(idx===5?'Mon petit pas →':'Mission suivante →')+'</button>')}
+function answer(n){if(phase!=="question")return;const m=missions[idx];if(!attempted){first[idx]=n===m.correct;attempted=true}if(n!==m.correct){question(m.hints[n] || m.why);return}earned.push(idx);phase="reward";show(progress()+art("shield",false,true)+'<span class="eyebrow">Petite victoire '+earned.length+' / 6</span><h2 id="heading">'+(first[idx]?m.praise:"Bravo, vous avez trouvé !")+'</h2><div class="reward"><span class="stamp" aria-hidden="true">✓</span><span class="eyebrow">Message clé gagné</span><h3>'+m.title+'</h3><p><strong>'+m.key+'</strong></p><p class="note">'+m.why+'</p></div>'+coins()+'<button class="primary" data-act="next">'+(idx===5?'Mon petit pas →':'Mission suivante →')+'</button>')}
 function chooseGoal(){phase="goal";show('<span class="eyebrow">6 messages sur 6 · Mission personnelle</span>'+art("leaf")+'<h2 id="heading">Félicitations ! À vous de jouer dans la vraie vie.</h2><p>Quel petit geste aimeriez-vous essayer cette semaine ?</p><div class="answers">'+goals.map((g,i)=>'<button class="answer" data-goal="'+i+'"><span class="letter">'+(i===5?'…':'→')+'</span><span>'+g+'</span></button>').join('')+'</div>')}
-function result(){phase="final";const skills=["Repérer les sources","Choisir un geste protecteur","Transmettre un message fiable"];show(art("shield",false,true)+'<span class="eyebrow">Mission accomplie</span><h2 id="heading">Bravo ! Vous êtes un éclaireur des Invisibles.</h2><div class="facts"><div class="fact"><strong>6/6</strong>messages gagnés</div><div class="fact"><strong>3</strong>compétences travaillées</div><div class="fact"><strong>'+(goal===goals[5]?'–':'1')+'</strong>geste choisi</div></div><div class="summarycard"><h3>Mon petit pas</h3><p>'+goal+'</p><p class="note">Vous pouvez en parler à votre soignant pour adapter ce geste à votre santé.</p></div><div class="reward"><span class="eyebrow">Ultime mission · à partager</span><h3>Et si vous aidiez un ami à se protéger des Invisibles ?</h3><p>Offrez-lui cinq minutes de découvertes. Les connaissances aussi se transmettent !</p><button class="primary" data-act="share">Partager le jeu à un proche ↗</button><div id="sharestatus" class="status" role="status"></div><button class="quiet" data-act="copy">Copier le lien du jeu</button></div><details class="summarycard"><summary>Mes 6 messages clés</summary><div class="recap">'+missions.map(m=>'<div><strong>✓ '+m.title+'</strong><span>'+m.key+'</span></div>').join('')+'</div></details><details class="summarycard"><summary>Mes repères d’apprentissage</summary><div class="recap">'+skills.map((t,s)=>{const list=missions.map((m,i)=>m.skill===s?i:-1).filter(i=>i>=0);return '<div><strong>'+t+'</strong><span>'+(list.every(i=>first[i])?'Réponses adaptées dès le premier choix.':'Réponses retrouvées avec les explications. À consolider en situation réelle.')+'</span></div>'}).join('')+'</div><p class="note">Ces repères évaluent des choix simulés, pas une compétence clinique acquise. Le partage ne vérifie pas ce qu’un proche a compris.</p></details><button class="secondary" data-act="restart">Rejouer</button>')}
+function result(){phase="final";const skills=["Repérer les sources et facteurs d’exposition","Choisir un geste protecteur","Transmettre un message fiable"];show(art("shield",false,true)+'<span class="eyebrow">Mission accomplie</span><h2 id="heading">Bravo ! Vous êtes un éclaireur des Invisibles.</h2><div class="facts"><div class="fact"><strong>6/6</strong>messages gagnés</div><div class="fact"><strong>3</strong>compétences travaillées</div><div class="fact"><strong>'+(goal===goals[5]?'–':'1')+'</strong>geste choisi</div></div><div class="summarycard"><h3>Mon petit pas</h3><p>'+goal+'</p><p class="note">Vous pouvez en parler à votre soignant pour adapter ce geste à votre santé.</p></div><div class="reward"><span class="eyebrow">Ultime mission · à partager</span><h3>Et si vous aidiez un ami à se protéger des Invisibles ?</h3><p>Offrez-lui cinq minutes de découvertes. Les connaissances aussi se transmettent !</p><button class="primary" data-act="share">Partager le jeu à un proche ↗</button><div id="sharestatus" class="status" role="status"></div><button class="quiet" data-act="copy">Copier le lien du jeu</button></div><details class="summarycard"><summary>Mes 6 messages clés</summary><div class="recap">'+missions.map(m=>'<div><strong>✓ '+m.title+'</strong><span>'+m.key+'</span></div>').join('')+'</div></details><details class="summarycard"><summary>Mes repères d’apprentissage</summary><div class="recap">'+skills.map((t,s)=>{const list=missions.map((m,i)=>m.skill===s?i:-1).filter(i=>i>=0);return '<div><strong>'+t+'</strong><span>'+(list.every(i=>first[i])?'Réponses adaptées dès le premier choix.':'Réponses retrouvées avec les explications. À consolider en situation réelle.')+'</span></div>'}).join('')+'</div><p class="note">Ces repères évaluent des choix simulés, pas une compétence clinique acquise. Le partage ne vérifie pas ce qu’un proche a compris.</p></details><button class="secondary" data-act="restart">Rejouer</button>')}
 const publicUrl="https://pierkiroule.github.io/etp/invisibles/";const shareText="Je viens de découvrir Les Invisibles : 6 défis en 5 minutes pour mieux comprendre la santé environnementale et limiter certaines expositions. À ton tour !";
 async function share(copy=false){const status=document.getElementById("sharestatus");if(!status)return;try{if(!copy&&navigator.share){await navigator.share({title:"Les Invisibles •°",text:shareText,url:publicUrl});status.textContent="Merci de transmettre ces découvertes !";return}if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(publicUrl);status.textContent="Lien copié ! Vous pouvez le transmettre à un proche.";return}}catch(e){if(e.name==="AbortError")return}status.textContent="Lien à copier manuellement : ";const link=document.createElement("a");link.href=publicUrl;link.textContent=publicUrl;status.append(link)}
 screen.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.answer!==undefined){answer(Number(b.dataset.answer));return}if(b.dataset.goal!==undefined&&phase==="goal"){goal=goals[Number(b.dataset.goal)];result();return}switch(b.dataset.act){case"start":question();break;case"next":if(phase!=="reward")break;if(idx===5)chooseGoal();else{idx++;attempted=false;question()}break;case"share":share();break;case"copy":share(true);break;case"restart":home();break}});home();
