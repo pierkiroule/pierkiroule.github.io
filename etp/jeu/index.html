@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’Odyssée de l’ETP •° — CPTS Lamballe</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#accueil" id="home"><span class="mark">✳</span><span>L’ODYSSÉE DE L’ETP <small>CPTS LAMBALLE · 40 H</small></span></a>
+  <div class="tools"><button id="journalBtn" class="quiet">Journal de bord</button><button id="full" class="quiet">Plein écran</button></div>
+</header>
+<main id="main">
+  <section id="map" aria-label="Carte marine et progression">
+    <svg viewBox="0 0 1200 230" role="img" aria-label="Le voilier traverse une carte marine entre le port de départ, les deux phares et l’archipel du mieux vivre avec">
+      <defs>
+        <pattern id="waves" width="72" height="28" patternUnits="userSpaceOnUse"><path d="M0 16 Q18 6 36 16 T72 16" fill="none" stroke="#90c8c0" stroke-opacity=".18"/></pattern>
+        <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#e0e9d8" stroke-opacity=".07"/></pattern>
+        <linearGradient id="sea" x2="1" y2="1"><stop stop-color="#153c48"/><stop offset="1" stop-color="#0b2638"/></linearGradient>
+      </defs>
+      <rect width="1200" height="230" fill="url(#sea)"/><rect width="1200" height="230" fill="url(#grid)"/><rect width="1200" height="230" fill="url(#waves)"/>
+      <path d="M0 0H120L142 30 102 53 130 81 62 105 0 93Z M0 190L80 175 130 190 144 230H0Z M1090 0H1200V92L1165 82 1140 45 1100 34Z" fill="#466c65" stroke="#779e89"/>
+      <g transform="translate(49 35)"><path d="M-5 18V-6H5V18Z M-13-7H13V-19H-13Z" fill="#d9e3cc"/><path d="M0-19V-30M-10-29H10" stroke="#f1c584" stroke-width="2"/><text y="36" text-anchor="middle" class="maplabel">ARS</text><text y="49" text-anchor="middle" class="mapsmall">TOUR DE CONTRÔLE</text></g>
+      <g class="beacon" transform="translate(325 48)"><path class="beam" d="M0-20L145-54V14Z" fill="#f3cd89" opacity=".17"/><path d="M-8 12L-5-20H5L8 12Z" fill="#f6e8cd"/><path d="M-6-10H6L7-2H-7Z" fill="#d18e67"/><rect x="-7" y="-28" width="14" height="9" rx="1" fill="#f5ce82"/><path d="M-9-28L0-35 9-28" fill="#d18e67"/><text y="29" class="maplabel" text-anchor="middle">UTEP</text></g>
+      <g class="beacon" transform="translate(830 48)"><path class="beam" d="M0-20L-145-54V14Z" fill="#f3cd89" opacity=".17"/><path d="M-8 12L-5-20H5L8 12Z" fill="#f6e8cd"/><path d="M-6-10H6L7-2H-7Z" fill="#d18e67"/><rect x="-7" y="-28" width="14" height="9" rx="1" fill="#f5ce82"/><path d="M-9-28L0-35 9-28" fill="#d18e67"/><text y="29" class="maplabel" text-anchor="middle">PÔLE ETP</text></g>
+      <g fill="#73977e" stroke="#b3c9a1"><path d="M1080 95q22-23 42-9t-6 28q-30 6-36-19Z"/><path d="M1130 131q25-19 42 3t-27 21q-21-3-15-24Z"/><path d="M1090 175q13-20 38-7t-16 21q-24 0-22-14Z"/></g>
+      <text x="1120" y="215" class="maplabel" text-anchor="middle">MIEUX VIVRE AVEC</text><text x="59" y="216" class="maplabel" text-anchor="middle">LAMBALLE</text>
+      <path id="route" d="M98 165 C180 90 225 188 310 144 S440 76 510 140 S640 194 700 133 S820 84 895 138 S1000 183 1080 130" stroke="#b4d4c8" stroke-width="2" stroke-dasharray="4 9" stroke-linecap="round" fill="none"/>
+      <g id="stations"></g>
+      <g id="weather" opacity=".7"></g>
+      <g id="ship"><g class="boat"><path d="M-25 3H25L15 15H-16Z" fill="#db9b6b" stroke="#f5c99e"/><path d="M0-36V3" stroke="#f8e6ba" stroke-width="2"/><path d="M-3-32L-23 0H-3Z" fill="#f6ebd0"/><path d="M3-26L22 0H3Z" fill="#82c5b7"/><path d="M0-36L14-32 0-28Z" fill="#e1a56f"/><path d="M-40 20H-19M-32 25H-10" stroke="#b4d4c8" stroke-linecap="round" opacity=".5"/></g></g>
+      <g transform="translate(1010 43)" opacity=".55"><circle r="23" fill="none" stroke="#a9c8b9"/><path d="M0-19L4 0 0 19-4 0Z M-19 0L0-4 19 0 0 4Z" fill="#c6d6c4"/><text y="-28" class="mapsmall" text-anchor="middle">N</text></g>
+    </svg>
+    <div class="mapfooter"><span id="mapProgress">Au port</span><span id="phaseTrack"></span><span id="resource">Ressources à planifier</span></div>
+  </section>
+  <section id="screen" aria-live="polite"></section>
+  <nav class="navigation" aria-label="Navigation du jeu"><button id="back" class="quiet">← Précédent</button><div class="shortcuts"><button id="profilesBtn" class="quiet">Profils</button><button id="radarBtn" class="quiet">Radar SWOT</button></div><button id="next" class="primary">Embarquer →</button></nav>
+</main>
+<dialog id="modal"><div class="modalhead"><h2 id="modalTitle"></h2><button id="close" class="quiet" aria-label="Fermer">Fermer ×</button></div><div id="modalBody"></div></dialog>
+<footer>Simulation pédagogique · Situations fictives · Ne pas saisir de données personnelles de santé.</footer>
+</body></html>
