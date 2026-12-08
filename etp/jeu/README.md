@@ -1,4 +1,4 @@
-# L’Odyssée de l’ETP •°
+# Captain ETP — ou l’art de naviguer en CPTS et ETP
 
 CPTS — récit pédagogique interactif pour la synthèse de la formation ETP de 40 heures.
 
@@ -19,3 +19,7 @@ Chaque chapitre suit quatre temps : récit, trois questions courtes de transposi
 ## Version 4 — Un récit pour toutes les CPTS
 
 Neuf chapitres enrichis avec dialogues et dilemmes. Trois questions de débat par chapitre, centrées sur le contexte propre aux participants. Les neuf instruments restent accessibles et téléchargeables. Les situations et données sont fictives ; adapter les ressources et interlocuteurs au territoire.
+
+## Version 5 — Les spécificités CPTS
+
+Chaque chapitre comprend récit, trois questions de débat, retour d’expérience, trois astuces et outil. Temps des libéraux, budget complet, coordination, indemnisation, partenariats, accès territorial, ACI et absence de financement automatique des programmes. Vérifier les modalités auprès de la CPTS, de la CPAM et de l’ARS ; sources accessibles depuis les astuces.
