@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>L’Odyssée de l’ETP •° — CPTS Lamballe</title><link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script></head>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>L’Odyssée de l’ETP •° — CPTS Lamballe</title><link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script></head>
 <body>
-<header><div class="brand">L’ODYSSÉE DE L’ETP <small>CPTS LAMBALLE</small></div><div class="tools"><button id="restart" class="icon" title="Recommencer" aria-label="Recommencer">↺</button><button id="full" class="icon" title="Plein écran" aria-label="Plein écran">⛶</button></div></header>
+<header><div class="brand">L’ODYSSÉE DE L’ETP <small>CPTS LAMBALLE</small></div><div class="tools"><button id="allTools" class="icon downloadicon" title="Télécharger la mallette" aria-label="Télécharger les neuf outils">↓</button><button id="restart" class="icon" title="Recommencer" aria-label="Recommencer">↺</button><button id="full" class="icon" title="Plein écran" aria-label="Plein écran">⛶</button></div></header>
 <main><div class="map" aria-hidden="true"><svg viewBox="0 0 1200 230" role="img" aria-label="Le voilier traverse une carte marine entre le port de départ, les deux phares et l’archipel du mieux vivre avec">
       <defs>
         <pattern id="waves" width="72" height="28" patternUnits="userSpaceOnUse"><path d="M0 16 Q18 6 36 16 T72 16" fill="none" stroke="#90c8c0" stroke-opacity=".18"/></pattern>
@@ -22,4 +22,4 @@
       <g transform="translate(1010 43)" opacity=".55"><circle r="23" fill="none" stroke="#a9c8b9"/><path d="M0-19L4 0 0 19-4 0Z M-19 0L0-4 19 0 0 4Z" fill="#c6d6c4"/><text y="-28" class="mapsmall" text-anchor="middle">N</text></g>
     </svg></div><div id="progress" class="progress"></div><article id="screen" aria-live="polite"></article>
 <nav aria-label="Navigation"><button id="back" class="secondary" aria-label="Écran précédent">←</button><button id="next" class="primary">Embarquer →</button></nav>
-</main><footer>Une histoire fictive pour apprendre ensemble à piloter une offre ETP.</footer></body></html>
+</main><dialog id="toolDialog" aria-labelledby="toolTitle"><div class="dialoghead"><h2 id="toolTitle"></h2><button id="closeTool" class="icon" aria-label="Fermer">×</button></div><div id="toolBody"></div><div class="dialogactions"><button id="downloadOne" class="primary">Télécharger la fiche vierge ↓</button></div></dialog><footer>Une histoire fictive pour apprendre ensemble à piloter une offre ETP.</footer></body></html>

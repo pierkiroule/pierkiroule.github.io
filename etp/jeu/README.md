@@ -11,3 +11,7 @@ Le radar stratégique SWOT analyse le voilier et son environnement. Les phares i
 ## Utilisation
 
 Ouvrir index.html (CSS et JS dans le même dossier). Plein écran et navigation gauche/droite. Reprise locale de la position de lecture. Aucun service externe ni collecte de données.
+
+## Version 3 — Mallette du navigateur
+
+Chaque chapitre suit quatre temps : récit, question de transposition courte, retour d’expérience, outil. Les neuf outils sont expliqués, illustrés par un exemple et accompagnés d’une fiche vierge modifiable au format texte (téléchargement individuel ou groupé). Aucun travail écrit obligatoire pendant la vidéoprojection. Les exemples sont fictifs et ne décrivent pas le diagnostic réel de la CPTS.
