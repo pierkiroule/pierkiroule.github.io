@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123c36"><title>SIMU · Territoire pionnier ETP 2027</title>
+<style>
+:root{color-scheme:light;--ink:#163c35;--muted:#51645e;--paper:#f5f4ed;--white:#fff;--line:#d5ded6;--accent:#17694e;--amber:#9a571d}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:clamp(16px,1.45vw,22px)/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #d69a42;outline-offset:3px}header{background:#123c36;color:white;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{letter-spacing:.08em}header small{font-size:.72em;opacity:.9}.shell{max-width:1160px;margin:auto;padding:clamp(18px,4vw,48px) max(16px,3vw) 120px}.progress{height:5px;background:#dce4da;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);transition:width .2s}.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 10px}.chip{font-size:.75em;font-weight:750;letter-spacing:.035em;text-transform:uppercase;background:#dcece3;color:#15563e;padding:5px 12px;border-radius:20px}.plenary{background:#f4e3cd;color:#794314}.muted{color:var(--muted);font-size:.86em}h1{font-size:clamp(32px,5vw,62px);letter-spacing:-.045em;line-height:1.04;margin:16px 0 20px}h2{font-size:clamp(24px,3.8vw,42px);line-height:1.13;letter-spacing:-.025em;margin:10px 0 22px}h3{font-size:1.02em;margin:0 0 8px}p{margin:10px 0 18px}.lead{font-size:1.15em;max-width:930px}.notice{font-size:.8em;color:#794314;background:#f7e9d8;padding:10px 15px;border-radius:9px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:20px 0}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}.card p{margin:0}.num{display:block;color:var(--accent);font-weight:800;font-size:.8em;margin-bottom:8px}.output{background:#e2eee5;border-left:5px solid var(--accent);border-radius:8px;padding:16px 20px;margin:24px 0}.output p{margin:0}.question{font-size:1.22em;font-weight:650;line-height:1.35}.slides>section{display:none}.slides>section.active{display:block}.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:15px 0}.overview button{font-size:.75em;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}.overview button[aria-current="step"]{background:var(--ink);color:white}.footer{position:fixed;bottom:0;left:0;right:0;background:rgba(245,244,237,.97);border-top:1px solid var(--line);padding:10px max(3vw,12px);display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:2}.btn{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:11px 17px;font-weight:650}.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.35;cursor:default}table{width:100%;border-collapse:collapse;font-size:.87em;background:white;border-radius:10px;overflow:hidden}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e2eee5}details{margin:20px 0}summary{cursor:pointer;font-weight:650}.small{font-size:.78em}ul,ol{padding-left:1.3em}li{margin:7px 0} .check{display:grid;grid-template-columns:1fr;gap:8px}.check label{background:white;border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;gap:10px;align-items:baseline}.check input{accent-color:var(--accent);width:18px;height:18px;flex:none}.signature{font-size:.72em;color:var(--muted);margin:24px 0}@media(max-width:600px){.footer .btn{font-size:.8em;padding:11px 10px}.card{padding:15px}.shell{padding-bottom:105px}td,th{padding:9px 7px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{body{background:white;font-size:12pt}.shell{max-width:none;padding:0}.footer,.progress,details.nav,header button{display:none!important}.slides>section{display:block!important;break-before:page}.slides>section:first-child{break-before:auto}.card,.output,table{break-inside:avoid}h1{font-size:32pt}h2{font-size:25pt}header{background:white;color:var(--ink);padding:0 0 12px}.signature{margin-top:12px}}
+</style></head><body>
+<header><div><strong>SIMU / 2027</strong> <small> · Évaluation intégrative ETP 40 h</small></div><button class="btn small" onclick="window.print()">Imprimer le support</button></header>
+<main class="shell"><div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<details class="nav"><summary class="small">Accéder aux étapes</summary><nav id="overview" class="overview" aria-label="Étapes de la simulation"></nav></details>
+<div class="slides">
+<section data-title="L'appel à projets">
+<div class="meta"><span class="chip plenary">Plénière</span><span class="muted">5 min</span></div>
+<div class="notice">Simulation pédagogique fictive · Aucun appel à projets ni financement réel n'est annoncé.</div>
+<h1>Territoire pionnier<br>ETP &amp; santé environnementale</h1>
+<p class="lead">Bretagne 2027. Dans notre scénario, un comité régional invite la CPTS du Penthièvre à imaginer un programme expérimental d'éducation thérapeutique pour les personnes vivant avec une maladie chronique.</p>
+<div class="output"><p><strong>Votre défi :</strong> concevoir un véritable parcours ETP qui aide les patients à agir sur leur environnement de vie, à leur échelle et sans culpabilisation.</p></div>
+<p>Vous incarnez les équipes candidates. Le formateur représente le comité de sélection. À chaque étape, le comité vous aide à affiner votre proposition.</p>
+<p class="muted">Environ 85 à 95 minutes pour 2 à 4 équipes, adaptable. Aucun chronomètre imposé.</p>
+</section>
+<section data-title="Former les équipes">
+<div class="meta"><span class="chip plenary">Plénière</span><span class="muted">3 min</span></div><h2>Constituez votre équipe projet</h2>
+<p class="lead">En équipes de 3 à 5 personnes, imaginez chacune un programme concurrent. Gardez la même proposition tout au long de la simulation.</p>
+<div class="grid"><div class="card"><h3>Un référent patient</h3><p>Veille aux besoins, à la liberté de choix et aux contraintes des personnes.</p></div><div class="card"><h3>Un référent pédagogique</h3><p>Veille à la cohérence des objectifs, des activités et de l'évaluation.</p></div><div class="card"><h3>Un référent territorial</h3><p>Veille à la faisabilité et aux ressources de proximité.</p></div></div>
+<p>Répartissez les rôles librement. Désignez un porte-parole, qui peut changer à chaque étape. Utilisez une feuille A3 pour garder une trace de vos décisions.</p>
+</section>
+<section data-title="1 · Public et besoins">
+<div class="meta"><span class="chip">Sous-groupes</span><span class="muted">8 min</span></div><h2>1. À quels besoins répondons-nous ?</h2>
+<div class="grid"><div class="card"><span class="num">01</span><h3>Choisissez votre public</h3><p>Une maladie chronique ou plusieurs, avec un besoin éducatif commun. À qui s'adresse votre programme ?</p></div><div class="card"><span class="num">02</span><h3>Imaginez un patient</h3><p>Décrivez son quotidien, une difficulté liée à son environnement et ses contraintes réelles.</p></div><div class="card"><span class="num">03</span><h3>Explorez avant de proposer</h3><p>Formulez deux questions ouvertes de BEP. Que souhaitez-vous comprendre de son vécu et de ses priorités ?</p></div></div>
+<p class="muted">Pistes : asthme et air intérieur, BPCO et irritants, diabète et environnement alimentaire, maladie cardiovasculaire et bruit ou chaleur. Une exposition n'est pas à elle seule un besoin éducatif.</p>
+<div class="output"><p><strong>À produire :</strong> un public, une courte situation patient, un besoin éducatif plausible et deux questions de BEP pour le vérifier.</p></div>
+</section>
+<section data-title="Comité · Besoins">
+<div class="meta"><span class="chip plenary">Plénière</span><span class="muted">5 min</span></div><h2>Premier retour du comité</h2>
+<p>Chaque équipe présente son public et son besoin éducatif en une minute.</p>
+<div class="card question">« Comment savez-vous que c'est un besoin du patient, et non une priorité que vous lui imposez ? »</div>
+<p>Le collectif repère une force et un point à clarifier par projet.</p>
+<div class="output"><p><strong>Décision :</strong> chaque équipe ajuste son besoin éducatif avant de poursuivre.</p></div>
+<details><summary>Repères pour le formateur</summary><p>Observer la distinction entre besoin médical, besoin de santé et besoin éducatif ; le questionnement ouvert ; la place des représentations, des ressources et de la demande du patient.</p></details>
+</section>
+<section data-title="2 · Compétences et parcours">
+<div class="meta"><span class="chip">Sous-groupes</span><span class="muted">12 min</span></div><h2>2. Que devra savoir faire le patient ?</h2>
+<div class="grid"><div class="card"><span class="num">01</span><h3>Trois compétences</h3><p>Formulez trois objectifs observables : « À l'issue du parcours, le patient sera capable de… »</p></div><div class="card"><span class="num">02</span><h3>Un parcours</h3><p>Imaginez deux ou trois ateliers complémentaires. Donnez à chacun un titre et un objectif.</p></div><div class="card"><span class="num">03</span><h3>Une personnalisation</h3><p>Comment le BEP, sa synthèse partagée et les priorités négociées orienteront-ils le choix des ateliers ?</p></div></div>
+<div class="output"><p><strong>À produire :</strong> un schéma du parcours : BEP → objectifs personnalisés → ateliers choisis → bilan des acquis et suite du parcours.</p></div>
+<p class="muted">Privilégiez des actions concrètes : repérer, comparer, choisir, expérimenter, demander de l'aide. Évitez les objectifs vagues comme « sensibiliser » ou « comprendre l'environnement ».</p>
+</section>
+<section data-title="Comité · Parcours">
+<div class="meta"><span class="chip plenary">Plénière</span><span class="muted">5 min</span></div><h2>Deuxième retour du comité</h2>
+<p>Chaque équipe présente une compétence et le parcours imaginé en une minute.</p>
+<div class="card question">« En quoi votre proposition relève-t-elle de l'ETP plutôt que d'une simple action d'information ou de prévention ? »</div>
+<p>Le collectif vérifie la cohérence entre besoins, compétences et parcours personnalisé.</p>
+<div class="output"><p><strong>Décision :</strong> reformulez si nécessaire une compétence ou un atelier.</p></div>
+<details><summary>Repères pour le formateur</summary><p>Observer la formulation d'objectifs évaluables, la distinction entre compétences et contenus, les compétences d'autosoins ou d'adaptation et la personnalisation du parcours.</p></details>
+</section>
+<section data-title="3 · Atelier et évaluation">
+<div class="meta"><span class="chip">Sous-groupes</span><span class="muted">15 min</span></div><h2>3. Faites vivre un apprentissage</h2>
+<p class="lead">Choisissez l'atelier le plus innovant de votre programme. Concevez-le assez précisément pour pouvoir le faire vivre au collectif.</p>
+<div class="grid"><div class="card"><span class="num">01</span><h3>La situation de départ</h3><p>Quel défi du quotidien le patient devra-t-il résoudre ? Quel matériel ou support utilisez-vous ?</p></div><div class="card"><span class="num">02</span><h3>L'activité du patient</h3><p>Que va-t-il observer, manipuler, comparer, expérimenter ou décider ? Quelles consignes donnez-vous ?</p></div><div class="card"><span class="num">03</span><h3>La preuve de l'acquis</h3><p>Que devra-t-il réussir à faire dans une situation nouvelle ? Comment l'observerez-vous, sans le mettre en échec ?</p></div></div>
+<div class="output"><p><strong>À produire :</strong> un mini-scénario d'atelier (objectif, consigne, activité, évaluation) et une démonstration de deux minutes.</p></div>
+<p class="muted">L'objectif est de développer une capacité d'agir, pas de faire réciter des recommandations. Appuyez vos informations de santé sur des sources fiables à vérifier avant toute expérimentation réelle.</p>
+</section>
+<section data-title="Comité · Test patient">
+<div class="meta"><span class="chip plenary">Plénière</span><span class="muted">3 min par équipe</span></div><h2>Testez votre atelier</h2>
+<p>Deux minutes de démonstration. Les autres participants jouent les patients, puis une minute de retour.</p>
+<div class="card question">« Je vis avec ma maladie, je suis fatigué et je n'ai ni les moyens ni la possibilité de tout changer chez moi. Que me proposez-vous ? »</div>
+<p>Les patients-joueurs disent ce qu'ils ont réellement appris, ce qu'ils pourraient faire et ce qui reste difficile.</p>
+<div class="output"><p><strong>Décision :</strong> adaptez une consigne, une solution ou une modalité d'évaluation à partir des retours.</p></div>
+<details><summary>Repères pour le formateur</summary><p>Observer la posture, la pédagogie active, la place de l'expérience, la vérification des acquis, l'accessibilité et le respect du pouvoir de décision. Distinguer action individuelle, aide d'un tiers et action collective.</p></details>
+</section>
+<section data-title="4 · Ancrage territorial">
+<div class="meta"><span class="chip">Sous-groupes</span><span class="muted">8 min</span></div><h2>4. Rendez votre projet réalisable</h2>
+<div class="grid"><div class="card"><h3>Recruter et orienter</h3><p>Comment les patients seront-ils informés et orientés ? Comment permettre une participation volontaire et accessible ?</p></div><div class="card"><h3>Mobiliser le territoire</h3><p>Quels soignants, patients partenaires et acteurs de santé environnementale mobiliser ? Quelles ressources existantes utiliser ?</p></div><div class="card"><h3>Commencer petit</h3><p>Quel premier groupe pilote ? Quels temps, moyens et financements faudrait-il vérifier ?</p></div></div>
+<div class="output"><p><strong>À produire :</strong> un nom de programme, trois ressources indispensables, un premier pas réaliste et un indicateur simple d'utilité pour les patients.</p></div>
+</section>
+<section data-title="Auditions finales">
+<div class="meta"><span class="chip plenary">Plénière</span><span class="muted">4 min par équipe</span></div><h2>Audition devant le comité</h2>
+<p><strong>3 minutes de présentation, puis 1 minute de question du jury.</strong> Le collectif constitue le comité régional. Présentez votre proposition finale, pas votre cheminement complet.</p>
+<div class="grid"><div class="card"><h3>Le programme</h3><p>Nom, public, besoin éducatif.</p></div><div class="card"><h3>La démarche ETP</h3><p>Compétences, BEP, parcours personnalisé.</p></div><div class="card"><h3>L'innovation</h3><p>Atelier phare et évaluation des acquis.</p></div><div class="card"><h3>La faisabilité</h3><p>Partenaires, ressources, première expérimentation.</p></div></div>
+<p class="muted">Le jury formule une force et une amélioration pour chaque projet. Il ne s'agit pas de départager les équipes mais de construire ensemble une proposition plus solide.</p>
+</section>
+<section data-title="Évaluer les acquis">
+<div class="meta"><span class="chip plenary">Plénière</span><span class="muted">8 min</span></div><h2>Le comité évalue les acquis de la formation</h2>
+<p>Pour chaque critère, identifiez un élément concret observé pendant la simulation. Positionnez le projet : <strong>à retravailler · en cours · démontré</strong>. L'absence de preuve ne signifie pas absence de compétence.</p>
+<table><thead><tr><th>Compétence mobilisée</th><th>Trace observable</th></tr></thead><tbody>
+<tr><td>Explorer les besoins</td><td>Questions de BEP ouvertes et besoin éducatif distingué d'une prescription.</td></tr>
+<tr><td>Personnaliser le parcours</td><td>Synthèse partagée, priorités négociées et ateliers adaptés.</td></tr>
+<tr><td>Formuler des objectifs</td><td>Compétences observables et liées aux besoins.</td></tr>
+<tr><td>Animer un apprentissage</td><td>Patient actif, consigne claire, posture éducative.</td></tr>
+<tr><td>Évaluer les acquis</td><td>Mise en situation cohérente avec l'objectif.</td></tr>
+<tr><td>Coordonner et rendre accessible</td><td>Rôles, ressources, faisabilité, contraintes prises en compte.</td></tr></tbody></table>
+<div class="output"><p><strong>Délibération :</strong> quelles idées retenir de chaque projet pour élaborer une proposition commune à la CPTS ?</p></div>
+</section>
+<section data-title="Bilan individuel">
+<div class="meta"><span class="chip plenary">Individuel puis plénière</span><span class="muted">5 min</span></div><h2>Ce que je sais désormais mobiliser</h2>
+<p>Individuellement, choisissez une compétence que vous avez réellement mobilisée, une que vous devez encore consolider et un exemple concret pour chacune.</p>
+<div class="check" id="checks">
+<label><input type="checkbox" data-key="bep">Mener un entretien de compréhension et repérer un besoin éducatif.</label>
+<label><input type="checkbox" data-key="synthese">Élaborer une synthèse partagée et personnaliser le parcours.</label>
+<label><input type="checkbox" data-key="obj">Formuler des objectifs éducatifs évaluables.</label>
+<label><input type="checkbox" data-key="atelier">Concevoir et animer une activité pédagogique active.</label>
+<label><input type="checkbox" data-key="eval">Évaluer les acquis du patient.</label>
+<label><input type="checkbox" data-key="coord">Co-construire et coordonner un projet ETP.</label>
+</div>
+<div class="output"><p><strong>Dernier tour de parole :</strong> « Une compétence que je retiens, une situation dans laquelle je pourrai l'utiliser. »</p></div>
+<p class="muted">Cette simulation formative croise les traces collectives, l'observation du formateur et l'autoévaluation individuelle. Elle ne constitue pas à elle seule une validation individuelle des 40 heures.</p>
+<p class="signature">Conception pédagogique · Pierre-Henri Garnier · Formation ETP 40 h · CPTS du Penthièvre</p>
+</section>
+</div></main>
+<footer class="footer"><button class="btn" id="prev">← Précédent</button><span class="small" id="count" aria-live="polite"></span><button class="btn primary" id="next">Suivant →</button></footer>
+<script>
+(()=>{'use strict';const sections=[...document.querySelectorAll('.slides>section')],nav=document.getElementById('overview'),prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),bar=document.getElementById('bar');const key='etp-simu-2027-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}let index=Number.isInteger(saved.index)?Math.max(0,Math.min(sections.length-1,saved.index)):0;const checks=[...document.querySelectorAll('#checks input')];checks.forEach(c=>{c.checked=!!saved.checks?.[c.dataset.key];c.addEventListener('change',persist)});function persist(){try{localStorage.setItem(key,JSON.stringify({index,checks:Object.fromEntries(checks.map(c=>[c.dataset.key,c.checked]))}))}catch{}}const buttons=sections.map((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+s.dataset.title;b.addEventListener('click',()=>show(i));nav.appendChild(b);return b});function show(i,scroll=true){index=Math.max(0,Math.min(sections.length-1,i));sections.forEach((s,j)=>{s.classList.toggle('active',j===index);s.setAttribute('aria-hidden',j===index?'false':'true')});buttons.forEach((b,j)=>{if(j===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});prev.disabled=index===0;next.disabled=index===sections.length-1;count.textContent=(index+1)+' / '+sections.length;bar.style.width=(100*(index+1)/sections.length)+'%';persist();if(scroll)window.scrollTo(0,0)}prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|BUTTON|SUMMARY|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}});show(index,false)})();
+</script></body></html>
