@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6ef">
+<title>Du prototype au conducteur • ETP</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6ef;--ink:#172e31;--muted:#4e6567;--accent:#176b61;--line:#cbd9d1;--paper:#fff;--soft:#e6f1e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.65vw,22px)/1.5 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:clamp(16px,3vw,44px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.eyebrow{font-size:.72em;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+h1,h2,h3,p{margin:0 0 .65em}h1{font-size:clamp(32px,5vw,66px);letter-spacing:-.05em;line-height:1.04}h2{font-size:clamp(27px,3.8vw,48px);line-height:1.1;letter-spacing:-.035em}h3{font-size:1.1em}p:last-child{margin-bottom:0}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--paper);color:var(--ink);font-weight:650;touch-action:manipulation}button:focus-visible{outline:3px solid #d88a21;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}nav button{font-size:.76em;text-align:left;min-width:0;padding:12px;line-height:1.3}nav button span{display:block;font-size:1.35em;margin-bottom:4px}nav button[aria-current="step"],.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.track{height:5px;border-radius:20px;background:#dce5dd;overflow:hidden}.track div{height:100%;background:var(--accent);transition:width .25s}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:clamp(20px,4vw,48px);margin-top:18px;animation:appear .24s ease-out}.panel[hidden],[hidden]{display:none!important}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.lead{font-size:1.18em;max-width:880px}.muted{color:var(--muted)}.small{font-size:.79em}.callout{background:var(--soft);border-left:4px solid var(--accent);border-radius:5px 16px 16px 5px;padding:18px 22px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.tile{border:1px solid var(--line);border-radius:14px;padding:15px 18px}.tile b{display:block;margin-bottom:3px}.tile p{font-size:.85em;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:24px 0}table{border-collapse:collapse;width:100%;min-width:850px;table-layout:fixed;font-size:.73em}th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th:last-child,td:last-child{border-right:0}tbody tr:last-child td{border-bottom:0}th{background:var(--soft);color:var(--ink)}td{height:61px}th small{font-weight:400;display:block;margin-top:8px;color:var(--muted)}th:nth-child(2){width:8%}th:nth-child(1){width:12%}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:12px;margin:24px 0}.chain .tile{height:100%;background:var(--soft)}.arrow{color:var(--accent);font-size:1.7em;font-weight:800}
+ul{padding-left:1.3em}li{margin:8px 0}.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0}.controls button{min-width:120px}.count{font-size:.78em;color:var(--muted);text-align:center}
+.scale{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.scale span{background:var(--soft);padding:8px 12px;border-radius:10px;font-size:.76em}
+fieldset{border:0;padding:15px 0;margin:0;border-bottom:1px solid var(--line);min-width:0}legend{padding:0;font-weight:650;width:100%}.choices{display:flex;gap:10px;margin-top:10px}.choices label{flex:1;position:relative;cursor:pointer}.choices input{position:absolute;opacity:0;width:1px;height:1px}.choices span{display:block;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:750;background:var(--bg)}.choices input:checked+span{background:var(--accent);border-color:var(--accent);color:white}.choices input:focus-visible+span{outline:3px solid #d88a21;outline-offset:3px}
+#reveal{width:100%;margin-top:18px}.result{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}#radar{width:100%;max-width:680px;display:block;margin:auto}#result ul{font-size:.85em}footer{font-size:.7em;color:var(--muted);text-align:center;margin:25px 0}
+@media(max-width:650px){nav{gap:4px}nav button{padding:8px 3px;text-align:center;font-size:.65em}nav button span{font-size:1.5em}.grid{grid-template-columns:1fr}.chain{grid-template-columns:1fr}.arrow{text-align:center;transform:rotate(90deg)}.controls button{min-width:0;font-size:.85em}.panel{border-radius:18px}.tile{padding:12px}.lead{font-size:1.07em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:white;font-size:10pt}main{max-width:none;padding:0}header,nav,.track,.controls,footer,button,#reveal,.choices{display:none!important}.panel{border:0;padding:8px;margin:0;box-shadow:none}.panel[hidden]{display:block!important}.panel{break-inside:avoid}.table-wrap{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:4px}.grid{gap:5px}.tile{padding:6px}.chain{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">Formation 40 heures · ETP</div><div class="small muted">⚓ Atelier en sous-groupe</div></header>
+<h1>Du prototype<br>au conducteur</h1>
+<p class="lead muted">Vous avez créé et joué une séance éducative individuelle. Rendez-la maintenant structurée, cohérente et transmissible.</p>
+<nav aria-label="Étapes de l'atelier">
+<button type="button" data-step="0"><span>📝</span>Identifier</button>
+<button type="button" data-step="1"><span>🎬</span>Structurer</button>
+<button type="button" data-step="2"><span>🧭</span>Vérifier</button>
+<button type="button" data-step="3"><span>👥</span>Transposer</button>
+<button type="button" data-step="4"><span>🎯</span>S'évaluer</button>
+</nav>
+<div class="track" aria-hidden="true"><div id="progress"></div></div>
+<section class="panel" id="step0" aria-labelledby="heading0">
+<div class="eyebrow">01 · Préparer</div>
+<h2 id="heading0" tabindex="-1">📝 Identifiez votre séance</h2>
+<p class="lead">En sous-groupe, prenez une feuille A3, si possible en format paysage, et un crayon. Repartez de la séance individuelle que vous avez jouée.</p>
+<p>En haut de votre feuille, renseignez les éléments suivants :</p>
+<div class="grid">
+<div class="tile"><b>🏷️ Titre et thématique</b><p>Quel nom donner à cette séance ?</p></div>
+<div class="tile"><b>👤 Public et besoins éducatifs</b><p>Pour qui ? À quels besoins répond-elle ?</p></div>
+<div class="tile"><b>🎯 Compétences et objectif général</b><p>À l'issue de la séance, le patient sera capable de… pour quoi faire dans sa vie ?</p></div>
+<div class="tile"><b>👥 Participants et animateurs</b><p>Format individuel, nombre de participants, présence éventuelle d'un aidant, nombre, profil et rôle des animateurs.</p></div>
+<div class="tile"><b>⏱️ Durée et conditions matérielles</b><p>Durée totale indicative, lieu, matériel et supports nécessaires.</p></div>
+<div class="tile"><b>⚠️ Précautions et points de vigilance</b><p>Prérequis éventuels, sécurité, accessibilité, fatigabilité, vécu émotionnel, confidentialité…</p></div>
+</div>
+<div class="callout"><strong>✏️ Tout se fait sur papier.</strong> Le support numérique vous guide ; aucune saisie n'est nécessaire avant l'auto-évaluation finale.</div>
+</section>
+<section class="panel" id="step1" aria-labelledby="heading1" hidden>
+<div class="eyebrow">02 · Construire</div>
+<h2 id="heading1" tabindex="-1">🎬 Remontez le film</h2>
+<p class="lead">Reconstituez les différentes séquences de votre prototype. Donnez un nom à chacune, puis tracez ce tableau sur votre feuille.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Modèle de conducteur, défilement horizontal possible">
+<table><thead><tr>
+<th scope="col">Séquences<small>Quelles étapes ?</small></th>
+<th scope="col">Durée<small>Combien de temps ?</small></th>
+<th scope="col">Objectifs éducatifs<small>Que pourra apprendre le patient ?</small></th>
+<th scope="col">Activité du patient<small>Que fait-il ?</small></th>
+<th scope="col">Activité du soignant<small>Que fait-il pour accompagner ?</small></th>
+<th scope="col">Modalités pédagogiques<small>Comment ? Avec quels outils ?</small></th>
+<th scope="col">Indicateurs d'évaluation<small>À quoi reconnaît-on l'apprentissage ?</small></th>
+</tr></thead><tbody>
+<tr><td>Séquence 1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Séquence 2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Séquence 3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<p class="small muted">Ajoutez autant de lignes que nécessaire. Les durées sont indicatives. Pensez à une séquence de bilan et aux suites éducatives éventuelles.</p>
+<div class="callout"><strong>💡 Un objectif éducatif décrit un apprentissage du patient, pas une tâche du soignant.</strong> Formulez-le avec un verbe d'action : expliquer, repérer, choisir, expérimenter, adapter…</div>
+</section>
+<section class="panel" id="step2" aria-labelledby="heading2" hidden>
+<div class="eyebrow">03 · Relire</div>
+<h2 id="heading2" tabindex="-1">🧭 Vérifiez la cohérence pédagogique</h2>
+<p class="lead">Relisez votre conducteur ligne par ligne. Ces trois éléments sont-ils bien reliés ?</p>
+<div class="chain">
+<div class="tile"><b>🎯 Objectif éducatif</b>Que doit pouvoir apprendre le patient ?</div><div class="arrow" aria-hidden="true">→</div>
+<div class="tile"><b>🛠️ Activité du patient</b>Que fait-il pour apprendre ?</div><div class="arrow" aria-hidden="true">→</div>
+<div class="tile"><b>🔎 Indicateur d'évaluation</b>À quoi pourra-t-on reconnaître cet apprentissage ?</div>
+</div>
+<div class="grid">
+<div class="tile"><b>Le patient est-il acteur ?</b><p>Les activités lui permettent-elles d'expérimenter, de réfléchir ou de s'entraîner ?</p></div>
+<div class="tile"><b>Le soignant accompagne-t-il ?</b><p>Sa posture et ses outils sont-ils cohérents avec les objectifs ?</p></div>
+<div class="tile"><b>L'évaluation sert-elle une décision ?</b><p>Que pourra-t-on ajuster à partir des acquis observés et du vécu du patient ?</p></div>
+<div class="tile"><b>Le conducteur est-il transmissible ?</b><p>Un collègue pourrait-il s'en servir et l'adapter aux besoins singuliers du patient ?</p></div>
+</div>
+<div class="callout"><strong>⚓ Le conducteur est une carte de navigation, pas un rail.</strong> Il donne un cap éducatif sans imposer une trajectoire.</div>
+</section>
+<section class="panel" id="step3" aria-labelledby="heading3" hidden>
+<div class="eyebrow">04 · Transposer</div>
+<h2 id="heading3" tabindex="-1">👥 De l'individuel au collectif</h2>
+<p class="lead">Imaginez que vous souhaitiez proposer cette même séance éducative à un groupe de patients.</p>
+<div class="callout"><strong>⭕ Sans refaire votre conducteur, entourez au crayon tous les éléments qui nécessiteraient une adaptation.</strong><p>Vous n'avez pas à les réécrire maintenant. Ils constitueront une base de réflexion pour un travail ultérieur en équipe.</p></div>
+<div class="grid">
+<div class="tile"><b>👥 Participants et animateurs</b><p>Combien ? Quels rôles et quelles conditions d'animation ?</p></div>
+<div class="tile"><b>⏱️ Séquences et durées</b><p>Quels ajustements pour la parole et les interactions ?</p></div>
+<div class="tile"><b>🎯 Objectifs éducatifs</b><p>Lesquels conserver ou enrichir ?</p></div>
+<div class="tile"><b>🤝 Activités et modalités</b><p>Comment favoriser l'apprentissage entre pairs ?</p></div>
+<div class="tile"><b>🔎 Indicateurs d'évaluation</b><p>Comment apprécier les apprentissages de chacun ?</p></div>
+<div class="tile"><b>⚠️ Points de vigilance</b><p>Comment accueillir la diversité, garantir la confidentialité et favoriser la participation de chacun ?</p></div>
+</div>
+<h3>💬 Question réflexive</h3>
+<p>Comment faire du collectif une ressource supplémentaire pour l'apprentissage de chaque patient ?</p>
+<div class="callout"><strong>La structure du conducteur ne change pas.</strong> Son contenu et la dynamique pédagogique évoluent.</div>
+</section>
+<section class="panel" id="step4" aria-labelledby="heading4" hidden>
+<div class="eyebrow">05 · Auto-évaluation</div>
+<h2 id="heading4" tabindex="-1">🎉 Félicitations !</h2>
+<p class="lead">Vous avez appris à formaliser une séance éducative individuelle et à identifier les adaptations nécessaires à sa transposition au collectif.</p>
+<h3>🎯 Votre toile de compétences</h3>
+<p>Positionnez-vous individuellement sur chacune des compétences. À la fin, révélez votre toile et échangez en sous-groupe.</p>
+<div class="scale"><span><strong>1</strong> · J'ai besoin d'être accompagné</span><span><strong>2</strong> · Je sais faire avec un support</span><span><strong>3</strong> · Je sais faire en autonomie</span></div>
+<form id="assessment" autocomplete="off"><div id="questions"></div><p id="answered" class="small muted" aria-live="polite"></p><button class="primary" type="submit" id="reveal" disabled>🕸️ Révéler ma toile de compétences</button></form>
+<section id="result" class="result" hidden aria-labelledby="resultHeading">
+<h3 id="resultHeading" tabindex="-1">🕸️ Ma toile de compétences</h3>
+<svg id="radar" viewBox="0 0 400 365" role="img" aria-label="Toile de compétences reliant les sept scores de 1 à 3"></svg>
+<p id="summary" class="small muted"></p>
+<div class="callout"><strong>💬 Échangez en sous-groupe.</strong><p>Quelles compétences nous sentons-nous prêts à mobiliser ? Lesquelles souhaitons-nous encore développer en équipe ?</p></div>
+<p class="small muted">Cette toile représente votre sentiment de compétence, pas une mesure objective des acquis. Aucun score n'est transmis ni enregistré.</p>
+<button type="button" id="reset">↺ Recommencer l'auto-évaluation</button>
+</section>
+</section>
+<div class="controls"><button id="prev" type="button">← Précédent</button><span class="count" id="stepCount" aria-live="polite"></span><button class="primary" id="next" type="button">Suivant →</button></div>
+<footer>ETP · Apprendre en faisant · Support autonome sans collecte de données</footer>
+</main>
+<script>
+'use strict';
+const panels=[...document.querySelectorAll('.panel')], tabs=[...document.querySelectorAll('nav button')],prev=document.getElementById('prev'),next=document.getElementById('next');
+let current=0;
+function show(i,focus=true){
+ current=Math.max(0,Math.min(panels.length-1,i));
+ panels.forEach((p,j)=>p.hidden=j!==current);
+ tabs.forEach((t,j)=>{if(j===current)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current')});
+ document.getElementById('progress').style.width=((current+1)/panels.length*100)+'%';
+ document.getElementById('stepCount').textContent='Étape '+(current+1)+' / '+panels.length;
+ prev.disabled=current===0;next.hidden=current===panels.length-1;
+ if(focus){panels[current].querySelector('h2').focus({preventScroll:true});window.scrollTo({top:0,behavior:'auto'})}
+}
+tabs.forEach(t=>t.addEventListener('click',()=>show(Number(t.dataset.step))));
+prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));show(0,false);
+const skills=[
+ ['🧩','Structurer','Je sais structurer une séance éducative en différentes séquences.'],
+ ['🎯','Objectifs','Je sais formuler des objectifs éducatifs centrés sur les apprentissages du patient.'],
+ ['🤝','Activités','Je sais définir les activités du patient et du soignant.'],
+ ['🛠️','Modalités','Je sais choisir des modalités pédagogiques adaptées.'],
+ ['🔎','Évaluation','Je sais définir des indicateurs d’évaluation cohérents avec les objectifs éducatifs.'],
+ ['📝','Transmettre','Je sais formaliser un conducteur utilisable par mes collègues.'],
+ ['👥','Transposer','Je sais identifier les adaptations nécessaires pour passer de l’individuel au collectif.']
+];
+const form=document.getElementById('assessment'),questions=document.getElementById('questions'),reveal=document.getElementById('reveal'),result=document.getElementById('result');
+skills.forEach((skill,i)=>{
+ const field=document.createElement('fieldset'),legend=document.createElement('legend'),choices=document.createElement('div');
+ legend.textContent=skill[0]+' '+skill[2];field.append(legend);choices.className='choices';
+ ['J’ai besoin d’être accompagné','Je sais faire avec un support','Je sais faire en autonomie'].forEach((label,j)=>{
+ const wrap=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span');
+ input.type='radio';input.name='skill'+i;input.value=String(j+1);input.required=true;input.setAttribute('aria-label',(j+1)+' — '+label);span.textContent=String(j+1);wrap.append(input,span);choices.append(wrap);
+ });
+ field.append(choices);questions.append(field);
+});
+function getScores(){return skills.map((_,i)=>Number(form.elements.namedItem('skill'+i).value)||0)}
+function update(){const scores=getScores(),n=scores.filter(Boolean).length;document.getElementById('answered').textContent=n+' / '+skills.length+' compétences évaluées';reveal.disabled=n!==skills.length;result.hidden=true}
+form.addEventListener('change',update);update();
+const svg=document.getElementById('radar'),NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,value){const node=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,String(v)));if(value!==undefined)node.textContent=value;svg.append(node);return node}
+function point(i,level){const a=-Math.PI/2+i*Math.PI*2/skills.length;return [200+119*level/3*Math.cos(a),177+119*level/3*Math.sin(a)]}
+function draw(scores){
+ svg.replaceChildren();
+ const accessible=skills.map((s,i)=>s[1]+' '+scores[i]+' sur 3').join(', ');
+ svg.setAttribute('aria-label','Toile de compétences : '+accessible);
+ [1,2,3].forEach(level=>el('polygon',{points:skills.map((_,i)=>point(i,level).join(',')).join(' '),fill:'none',stroke:'#9db6ad','stroke-width':1.2}));
+ skills.forEach((s,i)=>{const end=point(i,3),label=point(i,3.65);
+ el('line',{x1:200,y1:177,x2:end[0],y2:end[1],stroke:'#9db6ad','stroke-width':1});
+ el('text',{x:label[0],y:label[1]+4,'font-size':12,'font-weight':650,'text-anchor':'middle',fill:'#172e31'},s[1]);
+ });
+ el('polygon',{points:scores.map((v,i)=>point(i,v).join(',')).join(' '),fill:'#238779','fill-opacity':.25,stroke:'#176b61','stroke-width':3,'stroke-linejoin':'round'});
+ scores.forEach((v,i)=>{const p=point(i,v);el('circle',{cx:p[0],cy:p[1],r:5,fill:'#176b61',stroke:'#fff','stroke-width':1.4})});
+ [1,2,3].forEach(v=>el('text',{x:210,y:point(0,v)[1]+4,'font-size':11,fill:'#172e31'},String(v)));
+ document.getElementById('summary').textContent=accessible+'.';
+}
+form.addEventListener('submit',e=>{e.preventDefault();const scores=getScores();if(scores.some(v=>!v))return;draw(scores);result.hidden=false;document.getElementById('resultHeading').focus({preventScroll:true});result.scrollIntoView({block:'start',behavior:'auto'})});
+document.getElementById('reset').addEventListener('click',()=>{form.reset();update();svg.replaceChildren();document.getElementById('questions').querySelector('input').focus()});
+</script>
+</body>
+</html>
