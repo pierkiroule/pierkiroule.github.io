@@ -87,10 +87,25 @@ function slot(t,at,exclude=null,plane=t.role??0,list=tracks){const d=t.buffer.du
  if(fits(at))return at;const candidates=others.flatMap(c=>[wrap(c.at+c.len),wrap(c.at-d)]).filter(fits);return candidates.length?candidates.sort((a,b)=>circleDistance(a,at)-circleDistance(b,at))[0]:null}
 const ringRadius=(t,c)=>RADII[planeOf(t,c||{})];
 const hitPlane=r=>RADII.reduce((best,v,i)=>Math.abs(v-r)<Math.abs(RADII[best]-r)?i:best,0);
+// One continuous polar field per crown, shared by rendering, samples and touch targets.
+const crownState={t:0,energy:[0,0,0],weights:Array.from({length:3},()=>[1,0,0,0,0,0])};
+function crownRadius(plane,a,t,energy,weights){const q=t*.8+plane*1.7,amp=3+energy*10,base=RADII[plane];const shapes=[
+ .65*Math.sin(2*a-q)+.28*Math.sin(3*a+q*.5),
+ .75*Math.sin(3*a-q*1.8)+.22*Math.cos(a+q*.8),
+ .52*Math.sin(5*a+q*1.9)+.42*Math.cos(3*a-q*1.3),
+ -.72*Math.pow(.5+.5*Math.cos(a-q*.7),2)+.22*Math.sin(2*a+q),
+ .72*Math.pow(.5+.5*Math.cos(a+q*.6),2)+.22*Math.sin(2*a-q),
+ .50*Math.sin(7*a-q*3)+.36*Math.cos(4*a+q*2)
+ ];let bend=0;for(let i=0;i<6;i++)bend+=shapes[i]*(weights[i]||0);return base+clamp(amp*bend,-14.5,14.5)}
+function crownR(plane,a){return crownRadius(plane,a,crownState.t,crownState.energy[plane],crownState.weights[plane])}
+function crownXY(plane,a,offset=0){const r=crownR(plane,a)+offset;return [Math.cos(a)*r,Math.sin(a)*r]}
+function crownPath(plane,at=0,len=TOTAL,n=96){let d='';for(let i=0;i<=n;i++){const a=(at+len*i/n)/TOTAL*TAU-Math.PI/2,p=crownXY(plane,a);d+=(i?'L':'M')+(220+p[0]).toFixed(2)+' '+(220+p[1]).toFixed(2)}return d+(len===TOTAL?'Z':'')}
+function updateCrowns(list,s,t,levels){crownState.t=t;for(let i=0;i<3;i++){const target=list.reduce((v,x,j)=>{const e=sampleAt(x,s);return e&&planeOf(x,e)===i?Math.max(v,levels[j]):v},0);crownState.energy[i]+=(target-crownState.energy[i])*(target>crownState.energy[i]?.22:.07);const mode=Math.max(0,moves.findIndex(m=>m.id===ringDance[i]));for(let j=0;j<6;j++)crownState.weights[i][j]+=((j===mode?1:0)-crownState.weights[i][j])*.075}}
+
 
 const polar=(r,s)=>[220+r*Math.sin(s/TOTAL*TAU),220-r*Math.cos(s/TOTAL*TAU)];
 function arcPath(r,at,len){const a=polar(r,at),b=polar(r,at+len);return 'M'+a.join(' ')+' A'+r+' '+r+' 0 '+(len>TOTAL/2?1:0)+' 1 '+b.join(' ')}
-function ringPoint(e){const r=$('nestRing').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*440-220,y=(e.clientY-r.top)/r.height*440-220;return {r:Math.hypot(x,y),at:wrap(Math.atan2(x,-y)/TAU*TOTAL)}}
+function ringPoint(e){const r=$('nestRing').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*440-220,y=(e.clientY-r.top)/r.height*440-220,a=Math.atan2(y,x),radius=Math.hypot(x,y);let plane=0,distance=Infinity;for(let i=0;i<3;i++){const d=Math.abs(radius-crownR(i,a));if(d<distance){plane=i;distance=d}}return {r:radius,plane,distance,at:wrap((a+Math.PI/2)/TAU*TOTAL)}}
 function svgEl(tag,attrs={}){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el}
 
 function guidedTrack(){return mixPhase==='free'?null:tracks[mixRole]||null}
@@ -114,8 +129,8 @@ $('undo').onclick=async()=>{if(busy||exporting)return;while(history.length){cons
 $('removeSound').onclick=async()=>{const a=active();if(!a||busy||exporting)return;snapshot(a.t);a.t.clips=a.t.clips.filter(c=>c!==a.c);a.t.arrangedCache=null;activeClip=null;invalidate();render();await refreshTrack(a.t)};
 function renderDances(bank){for(let i=0;i<3;i++){const row=document.createElement('label');row.className='dancerow';const dot=document.createElement('span');dot.className='depthdot';dot.style.setProperty('--diameter',(15+i*7)+'px');const name=document.createElement('span');name.textContent=DEPTHS[i];const select=document.createElement('select');select.setAttribute('aria-label','Danse de la couronne '+DEPTHS[i]);for(const m of moves){const option=document.createElement('option');option.value=m.id;option.textContent=m.label;select.append(option)}select.value=ringDance[i];select.disabled=busy||exporting;select.onchange=()=>assignDance(i,select.value);row.append(dot,name,select);bank.append(row)}}
 function bindDrag(el,t,clip=null){el.onpointerdown=e=>{if(busy||exporting||draft||e.button!==0)return;if(composePhase==='fx')return;if(guidedTrack()){if(clip&&mixPhase==='listen'&&guidedTrack()===t){e.preventDefault();if(preview)stopPreview();time=wrap(clip.at-.12);startPreview()}return}e.preventDefault();e.stopPropagation();drag={t,clip,x:e.clientX,y:e.clientY,moved:false,pointer:e.pointerId,ghost:null,grab:clip?Math.min(t.buffer.duration,wrap(ringPoint(e).at-clip.at)):t.buffer.duration/2};el.setPointerCapture?.(e.pointerId)};
- el.onpointermove=e=>{const d=drag;if(!d||d.pointer!==e.pointerId)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;if(!d.moved){d.moved=true;d.ghost=document.createElement('div');d.ghost.className='dragghost';d.ghost.textContent=t.name;d.ghost.style.background=t.color;document.body.append(d.ghost)}d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';const hit=ringPoint(e);document.querySelectorAll('.ringtrack').forEach(l=>l.classList.toggle('drop',Number(l.dataset.plane)===hitPlane(hit.r)&&Math.abs(hit.r-RADII[hitPlane(hit.r)])<28))};
- const end=(e,cancel=false)=>{const d=drag;if(!d||d.pointer!==e.pointerId)return;drag=null;d.ghost?.remove();document.querySelectorAll('.ringtrack').forEach(l=>l.classList.remove('drop'));if(cancel)return;if(!d.moved){if(clip)editClip(t,clip);else{chosen=t.id;armed=t.id;render();status('Touche un anneau.')}return}const hit=ringPoint(e),plane=hitPlane(hit.r);if(Math.abs(hit.r-RADII[plane])>34){status('Dépose le son sur un anneau.');return}place(t,hit.at-d.grab,clip?.id??null,null,plane)};
+ el.onpointermove=e=>{const d=drag;if(!d||d.pointer!==e.pointerId)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;if(!d.moved){d.moved=true;d.ghost=document.createElement('div');d.ghost.className='dragghost';d.ghost.textContent=t.name;d.ghost.style.background=t.color;document.body.append(d.ghost)}d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';const hit=ringPoint(e);document.querySelectorAll('.ringtrack').forEach(l=>l.classList.toggle('drop',Number(l.dataset.plane)===hit.plane&&hit.distance<28))};
+ const end=(e,cancel=false)=>{const d=drag;if(!d||d.pointer!==e.pointerId)return;drag=null;d.ghost?.remove();document.querySelectorAll('.ringtrack').forEach(l=>l.classList.remove('drop'));if(cancel)return;if(!d.moved){if(clip)editClip(t,clip);else{chosen=t.id;armed=t.id;render();status('Touche un anneau.')}return}const hit=ringPoint(e),plane=hit.plane;if(hit.distance>27){status('Dépose le son sur un anneau.');return}place(t,hit.at-d.grab,clip?.id??null,null,plane)};
  el.onpointerup=e=>end(e);el.onpointercancel=e=>end(e,true);el.onclick=e=>{if(e.detail!==0||draft||guidedTrack())return;if(clip)editClip(t,clip);else{chosen=t.id;armed=t.id;render()}};if(clip)el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();editClip(t,clip)}}}
 
 function selected(){return tracks.find(t=>t.id===chosen)}
@@ -125,9 +140,9 @@ function render(){
  const list=$('tracks'),bank=$('soundBank'),fxbank=$('fxBank');list.replaceChildren();bank.replaceChildren();fxbank.replaceChildren();renderDances(fxbank)
  const ticks=svgEl('g',{class:'ringticks','pointer-events':'none'});for(let n=0;n<TOTAL;n+=5){const a=polar(204,n),b=polar(198,n);ticks.append(svgEl('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1]}));if(n%10===0){const p=polar(211,n),label=svgEl('text',{x:p[0],y:p[1]+3,'text-anchor':'middle'});label.textContent=n===0?'0':n;ticks.append(label)}}list.append(ticks);
  const gt=guidedTrack(),sel=gt||tracks.find(t=>t.id===armed)||tracks.find(t=>t.id===chosen)||tracks[0];
- for(let i=0;i<3;i++){const color=sel?.color||'#86dec5',ring=svgEl('circle',{cx:220,cy:220,r:RADII[i],class:'ringtrack',stroke:color,'stroke-opacity':.045,'data-plane':i,role:'button',tabindex:0,'aria-label':DEPTHS[i]+' : poser le son sélectionné'});ring.onclick=e=>{if(!draft&&sel&&composePhase==='sounds')place(sel,ringPoint(e).at,null,null,i)};ring.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!draft&&sel&&composePhase==='sounds')place(sel,currentTime(),null,null,i)}};list.append(ring)}
+ for(let i=0;i<3;i++){const color=sel?.color||'#86dec5',ring=svgEl('path',{d:crownPath(i),class:'ringtrack',stroke:color,'stroke-opacity':.045,'data-plane':i,role:'button',tabindex:0,'aria-label':DEPTHS[i]+' : poser le son sélectionné'});ring.onclick=e=>{if(!draft&&sel&&composePhase==='sounds')place(sel,ringPoint(e).at,null,null,i)};ring.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!draft&&sel&&composePhase==='sounds')place(sel,currentTime(),null,null,i)}};list.append(ring)}
  for(const t of tracks){const source=button('',''+(sel===t?'armed':''),()=>{});source.style.setProperty('--c',t.color);source.innerHTML='<svg viewBox="0 0 26 20"><path d="M1 10h3l3-7 4 14 4-12 3 8 3-3h4"/></svg>';const n=document.createElement('span');n.textContent=t.name;source.append(n);source.disabled=busy||exporting;bindDrag(source,t);bank.append(source);
- for(const clip of t.clips){if(draft?.id===clip.id&&draft.track===t.id)continue;const r=ringRadius(t,clip),m=moveBy(ringDance[planeOf(t,clip)]),g=svgEl('g',{class:'ringclipgroup',role:'button',tabindex:0,'data-track':t.id,'data-clip':clip.id,'aria-label':t.name+' · '+DEPTHS[planeOf(t,clip)]+' · '+m.label}),d=arcPath(r,clip.at,t.buffer.duration);g.append(svgEl('path',{d,class:'ringhit'}));g.append(svgEl('path',{d,class:'ringclip'+(activeClip===clip.id?' active':''),stroke:t.color,color:t.color,'data-at':clip.at,'data-len':t.buffer.duration}));bindDrag(g,t,clip);list.append(g)}
+ for(const clip of t.clips){if(draft?.id===clip.id&&draft.track===t.id)continue;const r=ringRadius(t,clip),m=moveBy(ringDance[planeOf(t,clip)]),g=svgEl('g',{class:'ringclipgroup',role:'button',tabindex:0,'data-track':t.id,'data-clip':clip.id,'aria-label':t.name+' · '+DEPTHS[planeOf(t,clip)]+' · '+m.label}),d=crownPath(planeOf(t,clip),clip.at,t.buffer.duration,24);g.setAttribute('data-plane',planeOf(t,clip));g.setAttribute('data-at',clip.at);g.setAttribute('data-len',t.buffer.duration);g.append(svgEl('path',{d,class:'ringhit'}));g.append(svgEl('path',{d,class:'ringclip'+(activeClip===clip.id?' active':''),stroke:t.color,color:t.color,'data-at':clip.at,'data-len':t.buffer.duration}));bindDrag(g,t,clip);list.append(g)}
  }
 
  $('undo').disabled=busy||exporting||!history.length;$('demoIntro').disabled=busy||exporting;$('play').disabled=busy||exporting||!tracks.length;$('play').textContent=preview?'Ⅱ':'▶';$('rec').disabled=busy||exporting||!!draft||!complete()||!tracks.some(t=>t.clips.length);$('rec').textContent=busy&&!recording?'Préparation…':'✦ Exporter mon mix';$('editFragments').disabled=busy||exporting;renderGuide();renderMixGuide();
@@ -220,17 +235,10 @@ function drawCloud(c,cx,cy,r,list,s,vertical,levels){
 // Each placed fragment is a living, waveform-shaped filament. Its attachment remains on the score.
 const twigModes={fixed:0,orbit:1,cross:2,near:3,far:4,float:5};
 function twigPoint(clip,plane,mode,u,t,strand,energy,wave=0){
- const radius=RADII[plane],a0=(clip.at+u*clip.len)/TOTAL*TAU-Math.PI/2,phase=t*.88+plane*1.6+u*5.2,tip=Math.sin(Math.PI*u),f=tip*(.4+.6*u),wind=Math.sin(phase),motion=1+energy*.85,band=strand*tip;let a=a0,r=radius,z=0;
- switch(mode){
- case 'orbit':a+=.13*f*Math.sin(phase*1.35);r+=9*f*Math.cos(phase*1.35);z=9*f*Math.sin(phase*1.35);break;
- case 'cross':a+=.085*f*Math.sin(phase*2.15);r+=17*f*Math.sin(phase*1.65);z=12*f*Math.cos(phase*1.4);break;
- case 'near':r-=f*(5+19*(.5+.5*Math.sin(phase*.85)));a+=.045*f*wind;z=6*f*wind;break;
- case 'far':r+=f*(6+18*(.5+.5*Math.sin(phase*.73)));a+=.06*f*wind;z=10*f*wind;break;
- case 'float':r+=f*(6*Math.sin(phase*3.1)+4*Math.cos(phase*2.5));a+=.025*f*Math.sin(phase*3.7);z=7*f*Math.sin(phase*2.5);break;
- default:r+=f*7*wind;a+=.025*f*Math.sin(phase*.7);z=4*f*Math.cos(phase*.8)
- }
- r=radius+(r-radius)*motion+band*(4+energy*3+wave*5);a+=strand*.013*tip*Math.sin(phase+strand*.5);r+=wave*tip*energy*5*Math.sin(phase*2+strand);
- const tilt=z*.25,px=Math.cos(a)*r,py=Math.sin(a)*r+tilt;return [px,py,z]
+ const a=(clip.at+u*clip.len)/TOTAL*TAU-Math.PI/2,tip=Math.sin(Math.PI*u),phase=t*.88+plane*1.6+u*5.2,band=strand*tip;
+ // The spine follows the crown exactly. Only the fine fibres fan out with the sample waveform.
+ const r=crownR(plane,a)+band*(4+energy*3+wave*5)+wave*tip*energy*2*Math.sin(phase*2+strand);
+ const theta=a+strand*.008*tip*Math.sin(phase+strand*.5);return [Math.cos(theta)*r,Math.sin(theta)*r,band*energy];
 }
 function drawTwigs(c,cx,cy,m,list,s,t,levels){
  const count=list.reduce((a,x)=>a+x.clips.length,0),samples=Math.max(9,Math.min(36,Math.floor(260/Math.max(1,count)))),filaments=count>24?3:7,pointBudget=count>24?10:24;
@@ -251,33 +259,32 @@ function drawTwigs(c,cx,cy,m,list,s,t,levels){
  c.restore();
 }
 function draw(c,w,h,list,s){if(w<2||h<2)return;const cx=w/2,cy=h/2,m=Math.min(w,h)/440,t=performance.now()/1000*(reducedMotion?.2:1),states=preview&&preview.nodes.length===list.length?preview.nodes.map(n=>n.state):sceneState(list,s,true),levels=list.map((x,i)=>preview?clamp(amplitude(x,s)*9*states[i].g,0,1):0),data=cloudInput(list,s,false,levels);
+ updateCrowns(list,s,t,levels);
  const bg=c.createRadialGradient(cx,cy,0,cx,cy,w*.66);bg.addColorStop(0,'#153532');bg.addColorStop(.52,'#0b2025');bg.addColorStop(1,'#040c12');c.fillStyle=bg;c.fillRect(0,0,w,h);
  // Soft wind currents and drifting pollen.
  for(let j=0;j<7;j++){c.beginPath();for(let i=0;i<=44;i++){const x=i/44*w,y=h*(.12+j*.12)+Math.sin(i*.15+j+t*.36)*h*.048+Math.sin(i*.22-t*.4+j)*h*.018;i?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle=rgba('#9dd8c2',.035+data.pulse*.04);c.lineWidth=m*.7;c.stroke()}
  for(let i=0;i<80;i++){const a=i*2.399963+t*.055,r=(58+(i*19)%158)*m,x=cx+Math.cos(a)*r+Math.sin(t*.3+i)*8*m,y=cy+Math.sin(a)*r*.94+Math.cos(t*.25+i)*7*m;c.fillStyle=rgba(ROLES[i%3].color,.09+(i%5)*.026+data.pulse*.08);c.beginPath();c.arc(x,y,(.6+(i%3)*.35)*m,0,TAU);c.fill()}
- for(let plane=0;plane<3;plane++){const radius=RADII[plane]*m,on=list.map((x,i)=>({x,i,e:sampleAt(x,s)})).filter(b=>b.e&&planeOf(b.x,b.e)===plane),energy=on.reduce((v,b)=>Math.max(v,levels[b.i]),0),color=on.length?on[0].x.color:'#86dec5';
- for(let j=0;j<4;j++){c.beginPath();for(let k=0;k<=96;k++){const a=k/96*TAU,r=radius+(Math.sin(a*3+t*.9+plane)*2.8+Math.cos(a*5-t*.45+j*.5)*1.9+(j-1.5)*(2+energy*2)+data.burst*Math.sin(a*5-t)*4)*m;k?c.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r):c.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}c.closePath();c.strokeStyle=rgba(color,.09+(j===1?.18:0)+energy*.16);c.lineWidth=(j===1?1.8:.65)*m;c.stroke()}}
+ // Each whole crown breathes as one continuous, flexible membrane.
+ for(let plane=0;plane<3;plane++){const energy=crownState.energy[plane],on=list.filter(x=>{const e=sampleAt(x,s);return e&&planeOf(x,e)===plane}),color=on.length&&preview?on[0].color:['#86dec5','#efaa99','#beb0ee'][plane],occupied=list.some(x=>x.clips.some(e=>planeOf(x,e)===plane));
+ c.save();c.lineJoin='round';c.lineCap='round';
+ for(let j=0;j<6;j++){c.beginPath();for(let k=0;k<=120;k++){const a=k/120*TAU,offset=(j-2.5)*(1.4+energy*1.65)+Math.sin(a*6+t+j*.6)*.8,p=crownXY(plane,a,offset);k?c.lineTo(cx+p[0]*m,cy+p[1]*m):c.moveTo(cx+p[0]*m,cy+p[1]*m)}c.closePath();c.strokeStyle=rgba(color,(occupied?.09:.055)+(j===2?.18:0)+energy*.16);c.lineWidth=(j===2?1.7:.7)*m;c.stroke()}
+ c.beginPath();for(let k=0;k<=120;k++){const p=crownXY(plane,k/120*TAU);k?c.lineTo(cx+p[0]*m,cy+p[1]*m):c.moveTo(cx+p[0]*m,cy+p[1]*m)}c.closePath();c.strokeStyle=rgba(color,.025+energy*.085);c.lineWidth=(8+energy*12)*m;c.stroke();c.restore();
+ }
  drawCloud(c,cx,cy,Math.min(w,h)*.27,list,s,false,levels);
- // Particles only: each crown has its own persistent wind field.
+ // Pollen follows the same deforming membranes rather than moving on a separate circle.
  c.save();c.globalCompositeOperation='lighter';
- for(let plane=0;plane<3;plane++){const radius=RADII[plane]*m,mode=ringDance[plane],active=list.map((x,i)=>({x,i,e:sampleAt(x,s)})).filter(b=>b.e&&planeOf(b.x,b.e)===plane),energy=active.reduce((a,b)=>Math.max(a,levels[b.i]),0),occupied=list.some(x=>x.clips.some(e=>planeOf(x,e)===plane)),speed=mode==='orbit'?.65:mode==='cross'?.37:.11;
- for(let j=0;j<90;j++){const f=j/90,phase=j*2.399963,base=phase+t*speed,osc=t*(mode==='float'?3:1.2)+phase;let a=base,rr=radius;
- if(mode==='fixed'){rr+=Math.sin(osc)*3*m}
- else if(mode==='orbit'){rr+=Math.sin(phase*3+t)*4*m}
- else if(mode==='cross'){a+=Math.sin(osc)*.32;rr+=Math.sin(osc*1.6)*11*m}
- else if(mode==='near'){rr-=Math.pow(.5+.5*Math.sin(osc),3)*22*m}
- else if(mode==='far'){rr+=((f+t*.09)%1)*19*m}
- else if(mode==='float'){rr+=Math.sin(osc*2.2)*8*m;a+=Math.sin(osc)*.035}
- const e=active.length?active[j%active.length].x:null,color=e?e.color:['#86dec5','#efaa99','#beb0ee'][plane],alpha=(occupied?.24:.08)+energy*.52,px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr,sz=(.6+(j%4)*.23+energy*1.2)*m;c.fillStyle=rgba(color,alpha*(.65+.35*Math.sin(phase+t)));c.beginPath();c.arc(px,py,Math.max(.4,sz),0,TAU);c.fill();
- }}
- c.restore();
+ for(let plane=0;plane<3;plane++){const energy=crownState.energy[plane],mode=ringDance[plane],occupied=list.some(x=>x.clips.some(e=>planeOf(x,e)===plane)),speed=mode==='orbit'?.65:mode==='cross'?.37:.11,color=['#86dec5','#efaa99','#beb0ee'][plane];
+ for(let j=0;j<100;j++){const a=j*2.399963+t*speed,offset=Math.sin(j*3.1+t*1.3)*(2+energy*5),p=crownXY(plane,a,offset),sz=(.6+(j%4)*.23+energy*1.3)*m;c.fillStyle=rgba(color,((occupied?.22:.07)+energy*.5)*(.65+.35*Math.sin(j+t)));c.beginPath();c.arc(cx+p[0]*m,cy+p[1]*m,Math.max(.4,sz),0,TAU);c.fill()}
+ }c.restore();
  drawTwigs(c,cx,cy,m,list,s,t,levels);
 
- if(dropPulse){const dt=(performance.now()-dropPulse.start)/1000;if(dt<1.6){const strength=(1-dt/1.6)**2,a=dropPulse.at/TOTAL*TAU-Math.PI/2,base=RADII[dropPulse.plane]*m,x=cx+Math.cos(a)*base,y=cy+Math.sin(a)*base;for(let i=0;i<28;i++){const f=i/28,k=i*2.399963,r=dt*(38+f*113)*m;c.fillStyle=rgba(dropPulse.color,strength*.8);c.beginPath();c.ellipse(x+Math.cos(k)*r,y+Math.sin(k)*r*.78,Math.max(.5,2*m*strength),Math.max(.4,m*strength),k,0,TAU);c.fill()}c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(cx+Math.sin(dt*2)*30*m,cy-30*m,cx,cy);c.strokeStyle=rgba(dropPulse.color,strength*.44);c.lineWidth=1.5*m;c.stroke();for(let j=0;j<3;j++){const rr=(dt*85+j*16)*m;c.beginPath();c.ellipse(cx,cy,rr,rr*(.85+.08*j),dt*.3,0,TAU);c.strokeStyle=rgba(dropPulse.color,strength*.16);c.lineWidth=m;c.stroke()}}}
+ if(dropPulse){const dt=(performance.now()-dropPulse.start)/1000;if(dt<1.6){const strength=(1-dt/1.6)**2,a=dropPulse.at/TOTAL*TAU-Math.PI/2,base=crownR(dropPulse.plane,a)*m,x=cx+Math.cos(a)*base,y=cy+Math.sin(a)*base;for(let i=0;i<28;i++){const f=i/28,k=i*2.399963,r=dt*(38+f*113)*m;c.fillStyle=rgba(dropPulse.color,strength*.8);c.beginPath();c.ellipse(x+Math.cos(k)*r,y+Math.sin(k)*r*.78,Math.max(.5,2*m*strength),Math.max(.4,m*strength),k,0,TAU);c.fill()}c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(cx+Math.sin(dt*2)*30*m,cy-30*m,cx,cy);c.strokeStyle=rgba(dropPulse.color,strength*.44);c.lineWidth=1.5*m;c.stroke();for(let j=0;j<3;j++){const rr=(dt*85+j*16)*m;c.beginPath();c.ellipse(cx,cy,rr,rr*(.85+.08*j),dt*.3,0,TAU);c.strokeStyle=rgba(dropPulse.color,strength*.16);c.lineWidth=m;c.stroke()}}}
 }
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;canvas.width=Math.max(1,Math.round(W*d));canvas.height=Math.max(1,Math.round(H*d));ctx.setTransform(d,0,0,d,0,0)}
 new ResizeObserver(resize).observe(canvas);resize();
-function showTime(s){const fmt=x=>String(Math.floor(x)).padStart(2,'0');$('clock').textContent='00:'+fmt(Math.min(TOTAL,s))+' / 00:30';$('direction').textContent=preview?'NEST · EN BOUCLE':'NEST · 1 TOUR = 30 S';$('nestCursor').setAttribute('transform','rotate('+(s/TOTAL*360)+' 220 220)');document.querySelectorAll('.ringclip[data-at]').forEach(p=>p.classList.toggle('playing',!!preview&&wrap(s-Number(p.dataset.at))<Number(p.dataset.len)))}
+let lastCrownUI=-Infinity;
+function updateCrownTargets(){const now=performance.now();if(now-lastCrownUI<30)return;lastCrownUI=now;document.querySelectorAll('.ringtrack[data-plane]').forEach(p=>p.setAttribute('d',crownPath(Number(p.dataset.plane),0,TOTAL,72)));document.querySelectorAll('.ringclipgroup[data-plane]').forEach(g=>{const d=crownPath(Number(g.dataset.plane),Number(g.dataset.at),Number(g.dataset.len),24);g.querySelectorAll('path').forEach(p=>p.setAttribute('d',d))})}
+function showTime(s){updateCrownTargets();const fmt=x=>String(Math.floor(x)).padStart(2,'0');$('clock').textContent='00:'+fmt(Math.min(TOTAL,s))+' / 00:30';$('direction').textContent=preview?'NEST · EN BOUCLE':'NEST · 1 TOUR = 30 S';$('nestCursor').setAttribute('transform','rotate('+(s/TOTAL*360)+' 220 220)');document.querySelectorAll('.ringclip[data-at]').forEach(p=>p.classList.toggle('playing',!!preview&&wrap(s-Number(p.dataset.at))<Number(p.dataset.len)))}
 function frame(){if(preview)time=currentTime();if(guide==='compose'){draw(ctx,W,H,tracks,time);showTime(time)}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 $('shareAudio').onclick=async()=>{if(!wavFile)return;try{if(navigator.canShare?.({files:[wavFile]})){await navigator.share({files:[wavFile],title:'Nest 360°'})}else status('Partage direct indisponible. Télécharge ton fichier WAV.')}catch(e){if(e.name!=='AbortError')status('Partage indisponible. Télécharge ton fichier WAV.')}};
 render();
