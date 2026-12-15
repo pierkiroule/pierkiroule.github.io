@@ -18,7 +18,7 @@ main{max-width:680px;padding:12px 12px 24px}header{margin-bottom:8px}h1{font-siz
 <section id="intro" class="quest"><div class="eyebrow">PROLOGUE / 音の旅</div><svg class="heroart" viewBox="0 0 340 166" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#343654"/><stop offset="1" stop-color="#766078"/></linearGradient><pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".5" fill="#f3d9ba" opacity=".22"/></pattern></defs><rect width="340" height="166" rx="8" fill="url(#sky)"/><circle cx="250" cy="52" r="31" fill="#ffcf80"/><path d="M0 119 65 64 108 105 145 79 183 122 236 77 340 127V166H0" fill="#34374d"/><path d="M0 132 48 109 88 125 142 100 191 131 270 109 340 139V166H0" fill="#24283e"/><g fill="#eaa19c" stroke="#27263a" stroke-width="2.5"><path d="M109 51Q170 61 231 51L225 62H115Z"/><rect x="118" y="65" width="104" height="9" rx="1"/><path d="M130 58H141L137 144H125ZM199 58H210L215 144H203Z"/><rect x="111" y="85" width="118" height="8" rx="1"/><path d="M164 63H176V86H164Z"/></g><path d="M154 166 162 106H178L187 166" fill="#c8a596" opacity=".55"/><g fill="none" stroke-width="1.8"><path d="M35 90Q78 48 119 111T196 109" stroke="#ffcf80" stroke-dasharray="2 5"/><path d="M294 83Q258 123 217 98T170 117" stroke="#f4a8cc" stroke-dasharray="2 5"/><path d="M86 29Q111 71 151 42T205 42" stroke="#91d9e7" stroke-dasharray="2 5"/></g><g stroke="#fff4e5" stroke-width="1"><path d="M38 81Q49 73 55 84T46 101Q30 100 38 81" fill="#ffcf80"/><path d="M286 78 295 69 304 78 296 91Z" fill="#f4a8cc"/><path d="M82 22Q95 9 104 22T91 39Q75 37 82 22" fill="#91d9e7"/></g><rect width="340" height="166" rx="8" fill="url(#grain)"/></svg><h2>Trois sons.<br>Une porte à ouvrir.</h2><p>Cherche les trois sons qui ouvriront la porte du temple de l’écoute sensible. Trois fragments de ton univers quotidien. À toi de les écouter, de les capturer et d'en faire ton haïku sonore.</p><button id="begin" class="primary">Commencer la quête →</button><button id="demoIntro" class="secondary quiet">Essayer la démo</button></section>
 <section id="collect" class="quest" hidden><div id="questStep" class="eyebrow">QUÊTE 01 / 03</div><div id="questbar" class="questbar"></div><h2 id="rolePrompt"></h2><p id="roleHint"></p><div id="captureActions"></div><div id="review" hidden><div id="reviewName" class="reviewName"></div><div class="captureReview"><button id="audition">▶ Réécouter</button><button id="retry">↻ Refaire</button><button id="keep" class="primary">Garder ce fragment →</button></div></div><button id="backTemple" class="secondary" hidden>Retour au temple</button><p class="fine">Un son suffit. Inutile de te mettre en difficulté ou d'enregistrer quelqu'un sans son accord.</p></section>
 <section id="gate" class="quest" hidden><div class="eyebrow">LES TROIS FRAGMENTS / 開門</div><svg class="heroart" viewBox="0 0 340 166" aria-hidden="true"><defs><linearGradient id="sky2" x2="0" y2="1"><stop stop-color="#343654"/><stop offset="1" stop-color="#766078"/></linearGradient><pattern id="grain2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".5" fill="#f3d9ba" opacity=".22"/></pattern></defs><rect width="340" height="166" rx="8" fill="url(#sky2)"/><circle cx="250" cy="52" r="31" fill="#ffcf80"/><path d="M0 119 65 64 108 105 145 79 183 122 236 77 340 127V166H0" fill="#34374d"/><path d="M0 132 48 109 88 125 142 100 191 131 270 109 340 139V166H0" fill="#24283e"/><g fill="#eaa19c" stroke="#27263a" stroke-width="2.5"><path d="M109 51Q170 61 231 51L225 62H115Z"/><rect x="118" y="65" width="104" height="9" rx="1"/><path d="M130 58H141L137 144H125ZM199 58H210L215 144H203Z"/><rect x="111" y="85" width="118" height="8" rx="1"/><path d="M164 63H176V86H164Z"/></g><path d="M154 166 162 106H178L187 166" fill="#c8a596" opacity=".55"/><g fill="none" stroke-width="1.8"><path d="M35 90Q78 48 119 111T196 109" stroke="#ffcf80" stroke-dasharray="2 5"/><path d="M294 83Q258 123 217 98T170 117" stroke="#f4a8cc" stroke-dasharray="2 5"/><path d="M86 29Q111 71 151 42T205 42" stroke="#91d9e7" stroke-dasharray="2 5"/></g><g stroke="#fff4e5" stroke-width="1"><path d="M38 81Q49 73 55 84T46 101Q30 100 38 81" fill="#ffcf80"/><path d="M286 78 295 69 304 78 296 91Z" fill="#f4a8cc"/><path d="M82 22Q95 9 104 22T91 39Q75 37 82 22" fill="#91d9e7"/></g><rect width="340" height="166" rx="8" fill="url(#grain2)"/></svg><div class="stamp">LA PORTE EST OUVERTE</div><h2>Entre dans le temple<br>de l’écoute sensible.</h2><p>Fais voyager tes trois sons. Compose ton haïku sonore.</p><button id="enter" class="primary">Composer mon Soundaïku →</button><button id="reviewFragments" class="secondary">Revoir mes trois fragments</button></section>
-<section id="composer" class="guidecomposer" hidden><div class="guidehead"><strong>COMPOSE TON HAÏKU</strong><button id="editFragments">Mes sons</button></div><p class="guidecopy">Écoute. Choisis un son, puis touche un mouvement.</p><div class="stage"><div class="top"><span>TON SOUNDAÏKU</span><span id="clock">00:00 / 00:12</span></div><canvas id="scene" width="720" height="440" aria-label="Les créatures sonores voyagent autour d'une tête humaine stylisée"></canvas></div>
+<section id="composer" class="guidecomposer" hidden><div class="guidehead"><strong>COMPOSE TON HAÏKU</strong><button id="editFragments">Mes sons</button></div><p class="guidecopy">Écoute. Choisis un son, puis touche un mouvement.</p><div class="stage"><div class="top"><span>TON SOUNDAÏKU</span><span id="clock">00:00 / 00:12</span></div><canvas id="scene" width="720" height="440" aria-label="Les créatures sonores voyagent autour du gardien du temple"></canvas></div>
 <div class="actions" id="actions"><button id="mic" class="primary">● Capture un son</button></div>
 <div class="sectionhead"><h2>Fais voyager tes sons</h2></div>
 <div class="timeline"><div id="verses" class="verses"><button data-verse="0">壱 <span>01 · Éveil</span></button><button data-verse="1">弐 <span>02 · Voyage</span></button><button data-verse="2">参 <span>03 · Horizon</span></button></div><div class="loopbadge"><b id="direction">→ ALLER</b><span>12 + 12 s</span><button id="undo" disabled>↶ Annuler</button></div><div class="ruler"><span></span><div class="axis"><span>0 s</span><span>4</span><span>8</span><span>12 s</span></div></div><div id="tracks"></div></div>
@@ -148,20 +148,14 @@ function rgba(c,a){return 'rgba('+parseInt(c.slice(1,3),16)+','+parseInt(c.slice
 function amplitude(t,s){const at=(s%t.buffer.duration)*t.buffer.sampleRate/t.hop,k=Math.floor(at),f=at-k;return (t.env[k%t.env.length]*(1-f)+t.env[(k+1)%t.env.length]*f)}
 // Draw a sculptural human face with projected contours, layered shading and visible ears.
 // Original manga-inspired listening avatar, drawn identically in preview and clip.
-function head(c,x,y,u,pulse){
- c.save();c.translate(x,y);c.scale(u*1.12,u*1.12);c.lineJoin='round';c.lineCap='round';
+function heroFace(c,x,y,u,pulse){
+ c.save();c.translate(x,y);c.scale(u,u);c.lineJoin='round';c.lineCap='round';
  const ink='#222337',cream='#ffe7c9',rose='#ffadad',gold='#ffd082',cyan='#93dfe5',p=clamp(pulse,0,1);
  function path(d,fill,stroke=ink,width=2.2){const q=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(q)}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(q)}}
  function ellipse(x,y,rx,ry,fill,stroke=null,width=2){c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
  // A soft halo, not a flashing effect.
  const glow=c.createRadialGradient(0,-8,18,0,-8,86+12*p);glow.addColorStop(0,'rgba(255,195,170,.20)');glow.addColorStop(1,'rgba(255,195,170,0)');c.fillStyle=glow;c.fillRect(-105,-113,210,210);
  for(let i=0;i<2;i++){c.globalAlpha=.16+p*.2;c.strokeStyle=i?cyan:gold;c.lineWidth=1.1;c.beginPath();c.arc(0,-11,66+i*10+p*5,-Math.PI*.89,-Math.PI*.12);c.stroke();c.globalAlpha=1}
- // Streetwear hoodie and neck.
- path('M-16 29 L-20 45 Q-43 43 -56 65 L-61 72 Q0 93 61 72 L56 65 Q43 43 20 45 L16 29 Z','#5a577c');
- path('M-15 28 L-15 47 Q0 59 15 47 L15 28 Z','#e0a4a0');
- path('M-43 52 Q-23 45 0 64 Q23 45 43 52 L31 77 Q0 91 -31 77 Z','#8272a2');
- path('M-43 52 L-25 72 L0 82 L25 72 L43 52',null,'#b3a3cf',1.7);
- path('M-13 65 L-16 77 M13 65 L16 77',null,cream,2.4);
  // Deliberately graphic, angular manga face with warm cel shading.
  path('M-39 -31 Q-42 -62 -7 -66 Q32 -69 40 -35 L37 1 Q34 24 16 38 Q4 49 -6 44 Q-25 36 -36 14 Z',cream,ink,2.8);
  path('M25 -55 Q39 -42 37 -9 Q37 22 17 38 Q6 48 -6 44 Q18 28 23 6 Z','#e5a5a0',null);
@@ -197,6 +191,42 @@ function head(c,x,y,u,pulse){
  }
  c.restore();
 }
+// Full-body shonen guardian. Deterministic poses for preview and export.
+function head(c,x,y,u,pulse,s=0,info={v:0,rest:false}){
+ const p=info.rest?0:clamp(pulse,0,1),v=info.v||0,ink='#232438',skin='#ffe7c9',shade='#e5a5a0',jacket=['#d99b60','#8c9bbb','#d78583'][v],accent=['#ffe0a2','#9ce5df','#f7c7d7'][v];
+ const bob=info.rest?0:Math.sin(s*1.6)*2.8+p*3.5,sway=info.rest?0:Math.sin(s*.9)*.035,z=u*.88;
+ c.save();c.translate(x,y);
+ c.globalAlpha=.22;c.fillStyle='#0c1020';c.beginPath();c.ellipse(0,140*z,43*z,8*z,0,0,TAU);c.fill();c.globalAlpha=1;
+ c.translate(0,-bob*z);c.scale(z,z);c.rotate(sway);c.lineJoin='round';c.lineCap='round';
+ function path(d,fill,stroke=ink,width=2.8){const q=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(q)}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(q)}}
+ for(const side of [-1,1]){
+  c.save();c.translate(side*14,81);c.rotate(side*(info.rest?.07:[.18,.32,.13][v]+.05*Math.sin(s*1.7+side)));
+  path('M-13 -6 Q0 -11 14 -5 L12 25 L8 44 L-11 44 L-15 17 Z','#44475e');
+  path('M-10 2 L-9 24 L-4 40',null,'#71758f',1.8);
+  path('M-12 40 L10 40 L13 48 L20 52 Q24 60 17 61 L-14 61 Q-18 59 -16 53 Z','#f4e4cb');
+  path('M-16 56 L22 56',null,'#34364c',2);
+  path('M-9 47 L6 49 M-8 51 L8 53',null,jacket,2);c.restore();
+ }
+ const tail=info.rest?0:Math.sin(s*2.2)*5+p*8;
+ path('M17 38 Q38 31 58 '+(39+tail)+' L75 '+(33+tail)+' L70 '+(49+tail)+' L56 '+(52+tail)+' Q33 42 17 48Z','#ad657b',ink,2.2);
+ for(const side of [-1,1]){
+  c.save();c.translate(side*21,48);
+  const a=info.rest?.08:[.22,.72,1.12][v]+.06*Math.sin(s*1.7+side)+p*.10;
+  c.rotate(-side*a);
+  path('M-10 -5 Q0 -12 11 -3 L12 18 L9 31 L-9 31 L-12 12 Z',jacket);
+  path('M-10 25 L10 25 L10 32 L-10 32 Z','#55546b',ink,1.8);
+  path('M-7 32 Q-12 36 -8 42 L-3 46 Q1 47 4 43 Q10 44 10 38 L8 32 Z',skin,ink,2.2);
+  path('M-2 38 L3 41',null,shade,1.4);c.restore();
+ }
+ path('M-22 36 L-12 31 L12 31 L23 36 L28 71 L21 85 L-21 85 L-28 71 Z',jacket);
+ path('M-12 31 L0 48 L12 31 L19 38 L7 54 L7 80 L-7 80 L-7 54 L-19 38 Z','#34374f');
+ path('M-22 67 Q0 72 22 67 L23 79 Q0 85 -23 79 Z','#5a516d');
+ path('M-6 70 L6 70 L6 80 L-6 80 Z',accent,ink,1.6);
+ path('M-20 47 L-15 63 M20 47 L15 63',null,accent,2);
+ path('M-13 25 L-13 38 Q0 45 13 38 L13 25Z',shade,ink,2.4);
+ path('M-17 35 Q0 40 17 35 L15 44 Q0 49 -15 44Z','#ad657b');
+ heroFace(c,0,-12,.72,p);c.restore();
+}
 function draw(c,w,h,list,s,vertical=false,active=true){
  const cx=w/2,cy=h*(vertical?.47:.51),scale=Math.min(w/8.5,h/(vertical?12:5.7)),states=(!vertical&&preview&&preview.nodes.length===list.length?preview.nodes.map(n=>n.state):sceneState(list,s,!vertical&&!videoJob)),levels=list.map((t,i)=>clamp(amplitude(t,!vertical&&preview?Math.max(0,audio.currentTime-preview.start):s)*9*states[i].g,0,1)),pulse=levels.reduce((a,b)=>a+b,0)/Math.max(1,list.length);
  const project=p=>({x:cx+p[0]*scale,y:cy+(p[2]*.49-p[1]*.83)*scale,d:p[2]*.83+p[1]*.49});
@@ -212,7 +242,7 @@ function draw(c,w,h,list,s,vertical=false,active=true){
  function creature(b){if(b.g<.01)return;const {t,p,lv,g}=b,r=scale*(.14+.15*lv),phase=s*(.8+lv*.45)+t.id;c.save();c.translate(p.x,p.y);const halo=c.createRadialGradient(0,0,0,0,0,r*3.1);halo.addColorStop(0,rgba(t.color,.22*g));halo.addColorStop(1,rgba(t.color,0));c.fillStyle=halo;c.fillRect(-r*3.1,-r*3.1,r*6.2,r*6.2);c.globalAlpha=.3+.7*g;c.strokeStyle=t.color;c.shadowColor=t.color;c.shadowBlur=r*.9;c.lineWidth=Math.max(1,r*.07);
  for(let j=0;j<3;j++){c.beginPath();for(let k=0;k<=64;k++){const a=k/64*TAU,rr=r*(1+j*.21+(.13+lv*.14)*Math.sin(a*(3+t.style)+phase+j*.6)+.06*Math.cos(a*7-phase));let x=rr*Math.cos(a),y=rr*Math.sin(a);if(t.style===1)y*=.54;if(t.style===2){x*=1.23;y+=r*.25*Math.sin(a*3+phase)}if(t.style===3){x*=.8;y*=1.24}k?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();c.globalAlpha=(.8-j*.2)*g;c.stroke()}
  c.globalAlpha=g*.85;c.fillStyle=t.color;c.beginPath();c.arc(0,0,r*(.28+lv*.18),0,TAU);c.fill();c.shadowBlur=0;for(let j=0;j<8;j++){const a=j/8*TAU+phase*.28,dist=r*(1.55+.45*Math.sin(j+phase));c.fillStyle=rgba(t.color,(.2+lv*.6)*g);c.beginPath();c.arc(Math.cos(a)*dist,Math.sin(a)*dist,Math.max(.5,r*.055),0,TAU);c.fill()}c.restore()}
- bodies.filter(b=>b.p.d<0).forEach(creature);head(c,cx,cy,scale/79,pulse);bodies.filter(b=>b.p.d>=0).forEach(creature);if(info.rest){c.save();c.textAlign='center';c.fillStyle='#f8e3cf';c.globalAlpha=.9;c.font='500 '+Math.round(Math.min(w,h)*.13)+'px system-ui';c.fillText('間',cx,cy-scale*1.25);c.font='600 '+Math.round(Math.min(w,h)*.035)+'px system-ui';c.fillText('RESPIRATION',cx,cy+scale*1.45);c.restore()}
+ bodies.filter(b=>b.p.d<0).forEach(creature);head(c,cx,cy,scale/79,pulse,s,info);bodies.filter(b=>b.p.d>=0).forEach(creature);if(info.rest){c.save();c.textAlign='center';c.fillStyle='#f8e3cf';c.globalAlpha=.9;c.font='500 '+Math.round(Math.min(w,h)*.13)+'px system-ui';c.fillText('間',cx,cy-scale*1.25);c.font='600 '+Math.round(Math.min(w,h)*.035)+'px system-ui';c.fillText('RESPIRATION',cx,cy+scale*1.45);c.restore()}
  if(vertical){c.fillStyle='#f0f3f5';c.textAlign='center';c.font='800 '+Math.round(w*.105)+'px system-ui';c.fillText('Soundaïku •°',cx,h*.115);c.fillStyle='#b9ccdb';c.font='600 '+Math.round(w*.027)+'px system-ui';c.fillText('音の俳句  /  TROIS SOUFFLES',cx,h*.155);const y=h*.765;c.strokeStyle='#a5b7cd45';c.lineWidth=2;c.beginPath();c.moveTo(w*.16,y);c.lineTo(w*.84,y);c.stroke();c.strokeStyle='#d7fb85';c.beginPath();c.moveTo(w*.16,y);c.lineTo(w*(.16+.68*clamp(s/TOTAL,0,1)),y);c.stroke();c.fillStyle='#dae5f0';c.font='500 '+Math.round(w*.026)+'px system-ui';c.fillText('CASQUE ON  /  SON 360°',cx,h*.825);for(let j=0;j<list.length;j++){c.fillStyle=list[j].color;c.beginPath();c.arc(cx+(j-(list.length-1)/2)*w*.036,h*.86,w*.007,0,TAU);c.fill()}}
 }
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;canvas.width=Math.max(1,Math.round(W*d));canvas.height=Math.max(1,Math.round(H*d));ctx.setTransform(d,0,0,d,0,0)}
