@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2e9">
+<title>Le rêve ETP de mon collègue !</title>
+<style>
+:root{color-scheme:light;--ink:#243e35;--muted:#52665a;--paper:#f5f2e9;--white:#fffdf7;--line:#d9ded0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:680px;margin:auto;padding:28px 20px 56px}header{position:relative;padding:14px 0 22px} .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--muted)}h1{font:500 clamp(2.6rem,9vw,4.4rem)/1.02 Georgia,serif;letter-spacing:-.055em;margin:12px 0 14px}h1 em{color:#5d7b51;font-weight:500}p{margin:0 0 12px}.lead{font-size:1.04rem;color:var(--muted);max-width:46ch}.panel{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:20px;margin:12px 0 22px}h2{font-size:1.18rem;line-height:1.3;margin:0 0 12px} .role{display:grid;grid-template-columns:37px 1fr;gap:10px;align-items:start;margin:12px 0}.role span{display:grid;place-items:center;background:#e8eddf;border-radius:50%;height:34px;width:34px;font-size:19px}.role p{margin:0;font-size:.95rem}.opening{border-left:3px solid #9aab82;padding:8px 0 8px 13px;margin:15px 0 0;font:italic 1.15rem/1.45 Georgia,serif}.wheel-wrap{max-width:450px;margin:0 auto}svg{width:100%;display:block;overflow:visible} .slice{cursor:pointer;outline:none}.slice path{transition:filter .2s,stroke-width .2s,opacity .2s;stroke:var(--paper);stroke-width:3}.slice:hover path,.slice:focus-visible path{filter:brightness(.93);stroke:#243e35;stroke-width:3}.slice[aria-pressed=true] path{stroke:#243e35;stroke-width:4}.slice text{pointer-events:none;fill:#20372d;font-size:12px;font-weight:750;text-anchor:middle}.slice .symbol{font-size:24px}.hint{text-align:center;color:var(--muted);font-size:.88rem;margin:6px 0 18px}.questions{padding:18px;border-radius:19px;background:#e9eee2;min-height:110px}.questions h3{margin:0 0 8px;font-size:1.12rem}.questions ul{margin:0;padding:0;list-style:none}.questions li{border-top:1px solid #b9c9b8;padding:11px 0;font-size:1rem}.questions li:first-child{border-top:0}.questions li:last-child{padding-bottom:0}.questions p{margin:0;color:var(--muted)}.finish{background:#28473a;color:#fffdf7;border-radius:22px;padding:22px;margin-top:24px}.finish .eyebrow{color:#c3d6b7}.finish p{margin:10px 0 0;font:1.35rem/1.35 Georgia,serif}.finish small{display:block;color:#e0e9d8;margin-top:14px}details{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}summary{cursor:pointer;font-weight:700;color:var(--muted)}details p{font-size:.94rem;margin-top:12px}button:focus-visible,summary:focus-visible{outline:2px solid #43634b;outline-offset:3px}.reset{margin:18px auto 0;display:block;padding:11px 18px;border:1px solid #b4c3b0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:650;cursor:pointer}footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:24px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">La pépinière ETP · En binôme</div>
+<h1>Le rêve ETP<br>de mon <em>collègue !</em></h1>
+<p class="lead">Et si tu aidais ton collègue à faire germer le projet ETP de ses rêves ? Un rêve ambitieux, mais réaliste.</p>
+</header>
+<section class="panel" aria-labelledby="consigne">
+<h2 id="consigne">Une feuille, un crayon, deux collègues.</h2>
+<div class="role"><span aria-hidden="true">✎</span><p><strong>Le rêveur</strong> imagine son projet et le dessine librement sur sa feuille, au fil de l'entretien.</p></div>
+<div class="role"><span aria-hidden="true">❋</span><p><strong>L'interviewer</strong> écoute, reformule, valorise et pose des questions ouvertes. Il s'aide de la roue lorsqu'il manque d'inspiration.</p></div>
+<blockquote class="opening">Imagine que, dans trois ans, tu aies créé l'ETP de tes rêves. Raconte-moi…</blockquote>
+</section>
+<section aria-labelledby="wheel-title">
+<h2 id="wheel-title">La roue des questions inspirantes</h2>
+<p class="hint">Touche un quartier pour découvrir ses questions-jokers. Explore librement, dans l'ordre qui te convient.</p>
+<div class="wheel-wrap"><svg id="wheel" viewBox="0 0 360 360" role="group" aria-label="Six dimensions du projet ETP"></svg></div>
+<div class="questions" id="questions" aria-live="polite"><h3>À toi de jouer !</h3><p>Choisis un quartier. Pioche les questions qui t'inspirent, adapte-les et rebondis sur ce que ton collègue te raconte.</p></div>
+</section>
+<section class="finish"><div class="eyebrow">Pour conclure · La première plantation</div><p>Quel premier petit pas aurais-tu envie de faire pour que ton rêve prenne racine dans la réalité ?</p><small>Contemplez le projet dessiné, puis inversez les rôles.</small></section>
+<button class="reset" id="reset" type="button">↻ Inverser les rôles</button>
+<details><summary>La révélation du formateur</summary><p>Cette roue est une méthode de conception de projet : elle relie la vision et les valeurs, l'analyse des besoins, le SWOT (forces, faiblesses, opportunités et menaces), l'ingénierie pédagogique, l'évaluation et le premier pas.</p><p>Vous avez également expérimenté une posture inspirée de l'entretien motivationnel : questions ouvertes, valorisation, écoute réflective et résumés. L'objectif est de soutenir l'autonomie de l'autre, pas de décider à sa place.</p><p>Votre dessin est un premier prototype, à enrichir avec les patients partenaires, l'équipe et les données du contexte.</p></details>
+<footer>Créer les conditions pour que les projets grandissent.</footer>
+</main>
+<script>
+const themes=[
+ {name:"Aspirations",symbol:"🌰",metaphor:"La graine",method:"Vision et valeurs",color:"#e5cda9",questions:["À quoi ressemblerait l'ETP de tes rêves ?","Qu'est-ce qui te tient particulièrement à cœur dans ce projet ?","Quelles valeurs aimerais-tu faire vivre ?","Qu'est-ce qui te donnerait vraiment envie de t'engager ?"]},
+ {name:"Besoins",symbol:"🌱",metaphor:"Le terreau",method:"Population et besoins",color:"#c8d9ad",questions:["À quels patients penses-tu ?","Qu'aimerais-tu que ce projet change dans leur vie quotidienne ?","Comment pourrais-tu découvrir leurs besoins et leurs aspirations ?","Quelle place les patients pourraient-ils prendre dans la conception du projet ?"]},
+ {name:"Ressources",symbol:"☀️",metaphor:"Le soleil",method:"Forces et opportunités",color:"#efda97",questions:["Sur quoi pourrais-tu déjà t'appuyer ?","Quels talents ou expériences pourrais-tu mobiliser ?","Qui pourrait partager cette aventure avec toi ?","Quelles opportunités pourrais-tu saisir dans ton environnement ?","Qu'est-ce qui te donne confiance ?"]},
+ {name:"Contraintes",symbol:"🌧️",metaphor:"Les intempéries",method:"Faiblesses et menaces",color:"#bcd1d9",questions:["Qu'est-ce qui pourrait freiner ton projet ?","De quoi aurais-tu besoin pour avancer ?","Comment pourrais-tu composer avec les contraintes de ton contexte ?","Et si tu imaginais une version plus simple de ton projet ?"]},
+ {name:"Pédagogie",symbol:"🌿",metaphor:"Les pousses",method:"Compétences et expériences éducatives",color:"#a9c7a6",questions:["De quoi aimerais-tu que les patients deviennent capables, et dans quel but pour leur vie ?","Quelles expériences éducatives aimerais-tu leur faire vivre ?","Comment pourrais-tu cultiver leur plaisir d'apprendre ?","Comment imagines-tu la personnalisation du programme et son organisation ?"]},
+ {name:"Évaluation",symbol:"🍎",metaphor:"Les fruits",method:"Utilité, indicateurs et décisions",color:"#e8beb1",questions:["À quels signes reconnaîtrais-tu que ton projet porte ses fruits ?","Comment les patients pourraient-ils apprécier leurs propres apprentissages ?","À quoi ton équipe reconnaîtrait-elle l'utilité du projet ?","Quelles décisions pourrais-tu prendre grâce à cette évaluation ?"]}
+];
+const ns="http://www.w3.org/2000/svg",wheel=document.getElementById("wheel"),questions=document.getElementById("questions"),slices=[];
+function node(tag,attrs={},label){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(label!==undefined)n.textContent=label;return n}
+function point(a,r){const t=a*Math.PI/180;return [180+r*Math.cos(t),180+r*Math.sin(t)]}
+function select(i){const t=themes[i];slices.forEach((s,j)=>s.setAttribute("aria-pressed",String(i===j)));questions.replaceChildren();const h=document.createElement("h3");h.textContent=t.symbol+" "+t.metaphor+" · "+t.method;questions.append(h);const ul=document.createElement("ul");t.questions.forEach(q=>{const li=document.createElement("li");li.textContent=q;ul.append(li)});questions.append(ul)}
+themes.forEach((t,i)=>{const a=-120+i*60,b=a+60,p=point(a,169),q=point(b,169),m=point(a+30,113);const g=node("g",{class:"slice",role:"button",tabindex:"0","aria-label":t.name,"aria-pressed":"false"});g.append(node("path",{d:"M180 180 L"+p.join(" ")+" A169 169 0 0 1 "+q.join(" ")+" Z",fill:t.color}),node("text",{x:m[0],y:m[1]-7,class:"symbol"},t.symbol),node("text",{x:m[0],y:m[1]+13},t.name));g.addEventListener("click",()=>select(i));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(i)}});wheel.append(g);slices.push(g)});
+const center=node("g",{"pointer-events":"none","aria-hidden":"true"});center.append(node("circle",{cx:180,cy:180,r:62,fill:"#28473a",stroke:"#f5f2e9","stroke-width":4}),node("text",{x:180,y:170,"text-anchor":"middle",fill:"#fffdf7","font-size":15,"font-weight":750},"Mon ETP"),node("text",{x:180,y:189,"text-anchor":"middle",fill:"#fffdf7","font-size":15,"font-weight":750},"de rêve"),node("text",{x:180,y:207,"text-anchor":"middle",fill:"#d2e0c4","font-size":10},"Mieux vivre avec…"));wheel.append(center);
+document.getElementById("reset").addEventListener("click",()=>{slices.forEach(s=>s.setAttribute("aria-pressed","false"));questions.innerHTML="<h3>À toi de jouer !</h3><p>Choisis un quartier. Pioche les questions qui t'inspirent, adapte-les et rebondis sur ce que ton collègue te raconte.</p>";window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})});
+</script>
+</body>
+</html>
