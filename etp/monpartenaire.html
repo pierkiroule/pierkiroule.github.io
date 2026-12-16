@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6ef">
+<title>Mon partenaire • ETP</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6ef;--paper:#fff;--ink:#20352e;--muted:#58695f;--accent:#28674f;--line:#dce4da;--soft:#e6eee4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,a{font:inherit}button{cursor:pointer}a{color:var(--accent);text-underline-offset:3px}button:focus-visible,a:focus-visible{outline:3px solid #9bb9a5;outline-offset:3px}
+main{width:min(100% - 32px,780px);margin:auto;padding:28px 0 110px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.meta{font-size:.8rem;color:var(--muted);white-space:nowrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.04;letter-spacing:-.055em;margin:19px 0 10px}h2{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.13;letter-spacing:-.035em;margin:9px 0 15px}h3{font-size:1.02rem;line-height:1.3}p+p{margin-top:12px}.subtitle{color:var(--muted);max-width:48ch}.progress{height:5px;border-radius:20px;background:var(--line);overflow:hidden;margin:24px 0 10px}.progress span{display:block;height:100%;background:var(--accent);transition:width .25s}.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:0 0 22px}.steps button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 0;border-radius:9px;font-size:.85rem;font-weight:650}.steps button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:#fff}.steps button:disabled{opacity:.42;cursor:default}.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,38px)}.panel[hidden]{display:none}.kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--accent);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800}.duration{letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600}.lead{font-size:1.12rem}.task{margin:20px 0 0;background:var(--soft);border-radius:15px;padding:18px}.task strong{display:block;margin-bottom:5px}.questions{padding-left:20px;margin:16px 0 0}.questions li+li{margin-top:8px}.stack{display:grid;gap:12px;margin:20px 0}.item{border-top:1px solid var(--line);padding-top:12px}.item p{color:var(--muted);margin-top:4px;font-size:.95rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.card{border:1px solid var(--line);border-radius:14px;padding:15px}.card p{font-size:.94rem;color:var(--muted);margin-top:7px}.route{display:grid;gap:8px;text-align:center;margin:20px 0}.route>div{background:var(--soft);padding:10px;border-radius:10px;font-weight:650}.route .sessions{background:transparent;border:1px dashed #9bb3a0}.route small{display:block;color:var(--muted);font-weight:500}.route i{font-style:normal;color:var(--muted)}.note{color:var(--muted);font-size:.86rem;margin-top:15px}.video{aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#172b24;margin:18px 0 8px}.video iframe{width:100%;height:100%;border:0}.quote{font-size:1.35rem;font-weight:750;line-height:1.35;margin:22px 0 12px;letter-spacing:-.02em}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px max(12px,env(safe-area-inset-bottom))}.nav-inner{max-width:780px;margin:auto;display:flex;align-items:center;gap:12px}.nav button{border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:700;background:var(--paper);color:var(--ink)}.nav button:disabled{opacity:.4;cursor:default}.nav #next{background:var(--accent);color:white;border-color:var(--accent);flex:1}.nav #counter{font-size:.8rem;color:var(--muted);white-space:nowrap}.small{font-size:.88rem;color:var(--muted)}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.nav button{padding:12px}.nav-inner{gap:7px}.panel{border-radius:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:white}main{width:100%;padding:0}.panel[hidden]{display:block!important}.panel{break-inside:avoid;margin:12px 0}.nav,.steps,.progress,.video{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><span class="eyebrow">Formation ETP · 40 h</span><span class="meta">60 min · Sous-groupes</span></div>
+<h1>Mon partenaire<span style="color:var(--accent)">.</span></h1>
+<p class="subtitle">De la séance collective au programme d’éducation thérapeutique du patient.</p>
+</header>
+<div class="progress" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1"><span style="width:16.667%"></span></div>
+<nav class="steps" aria-label="Étapes de l’exercice"></nav>
+<section class="panel" data-step="0" aria-labelledby="s1">
+<div class="kicker"><span>01 · Le conducteur</span><span class="duration">10 min</span></div>
+<h2 id="s1" tabindex="-1">Et si nous coanimions ?</h2>
+<p class="lead">Reprenez la séance collective conçue hier. Imaginez qu’un patient partenaire la coanime avec vous.</p>
+<ul class="questions">
+<li>À quelles séquences pourrait-il contribuer ?</li>
+<li>Qu’apporterait son savoir expérientiel ?</li>
+<li>Que ferait le soignant ? Que ferait le patient partenaire ? Que feraient-ils ensemble ?</li>
+<li>Quels objectifs, activités ou modalités faudrait-il ajuster ?</li>
+</ul>
+<div class="task"><strong>À faire sur votre conducteur</strong>Entourez les séquences concernées et annotez la répartition des rôles au crayon. Ne réécrivez pas le conducteur. Pensez aussi à préparer la séance ensemble et à débriefer après.</div>
+</section>
+<section class="panel" data-step="1" aria-labelledby="s2" hidden>
+<div class="kicker"><span>02 · Projection</span><span class="duration">5 min</span></div>
+<h2 id="s2" tabindex="-1">Un an plus tard…</h2>
+<p class="lead">Imaginez que votre séance soit devenue une activité éducative ciblée (AEC).</p>
+<p>Vous avez informé l’ARS de votre initiative. Vous expérimentez cette activité pendant un an avec votre patient partenaire. Les retours sont encourageants et de nouveaux besoins éducatifs émergent.</p>
+<div class="task"><strong>Votre nouveau défi</strong>Intégrer cette AEC dans un programme ETP complet, du bilan éducatif initial au bilan final. Il doit être cohérent, faisable et potentiellement finançable.</div>
+<p class="note">L’information de l’ARS est ici une démarche volontaire de prise de contact. Un programme ETP relève d’une déclaration spécifique ; son financement n’est pas automatique.</p>
+</section>
+<section class="panel" data-step="2" aria-labelledby="s3" hidden>
+<div class="kicker"><span>03 · Méthode</span><span class="duration">20 min</span></div>
+<h2 id="s3" tabindex="-1">Construisez votre programme.</h2>
+<p>Sur une feuille, esquissez votre projet à l’aide de ces huit questions. Il s’agit d’un prototype, pas d’un dossier administratif complet.</p>
+<div class="stack">
+<div class="item"><h3>1. Besoins</h3><p>Quels besoins éducatifs l’expérimentation de l’AEC a-t-elle permis d’identifier ? Quels éléments restent à vérifier ?</p></div>
+<div class="item"><h3>2. Population cible</h3><p>À qui s’adresse le programme ? Comment ces personnes pourront-elles y accéder ?</p></div>
+<div class="item"><h3>3. Finalité</h3><p>Quelle amélioration du quotidien et du mieux-vivre recherchez-vous ?</p></div>
+<div class="item"><h3>4. Compétences</h3><p>Être capable de… (verbe d’action), pour quel but dans la vie du patient ?</p></div>
+<div class="item"><h3>5. Offre éducative</h3><p>Quelles séances individuelles ou collectives permettraient de développer ces compétences ? Donnez-leur un titre.</p></div>
+<div class="route"><div>Bilan éducatif partagé initial</div><i aria-hidden="true">↓</i><div class="sessions">Votre AEC + nouvelles séances<small>Parcours personnalisé selon les besoins du patient</small></div><i aria-hidden="true">↓</i><div>Bilan éducatif final<small>Apprentissages, perspectives et suivi</small></div></div>
+<div class="item"><h3>6. Organisation</h3><p>Qui intervient ? Où, quand, avec quelle coordination ? Combien de patients par an ?</p></div>
+<div class="item"><h3>7. Évaluation</h3><p>Quels apprentissages et quels aspects du fonctionnement du programme évaluer ? Quels indicateurs aideront à décider des ajustements ?</p></div>
+<div class="item"><h3>8. Financement</h3><p>Estimez les moyens nécessaires : préparation, animation, coordination, évaluation, contribution des patients partenaires, matériel et déplacements. Qui pourrait soutenir le projet ?</p></div>
+</div>
+<div class="task"><strong>Test de réalité</strong>Précisez le porteur, la capacité d’accueil, les principales dépenses et une piste de financement (ARS/FIR selon les dispositifs régionaux, établissement, appel à projets, fondation…). Distinguez moyens acquis et moyens à rechercher.</div>
+<p class="note">Le prototype devra ensuite être confronté au cahier des charges réglementaire et aux critères des financeurs. Un programme déclaré n’est pas nécessairement financé.</p>
+</section>
+<section class="panel" data-step="3" aria-labelledby="s4" hidden>
+<div class="kicker"><span>04 · Communication</span><span class="duration">10 min</span></div>
+<h2 id="s4" tabindex="-1">Donnez envie. Convainquez.</h2>
+<p>Préparez deux supports simples, à partir de votre projet.</p>
+<div class="grid">
+<div class="card"><h3>Un flyer patient</h3><p>Un nom, une promesse réaliste, les bénéfices espérés, les séances proposées et les informations pratiques. Esquissez-le sur papier, avec des mots accessibles.</p></div>
+<div class="card"><h3>Un pitch financeur</h3><p>Présentez les besoins, votre réponse, les ressources, le budget envisagé et les résultats attendus. Pourquoi soutenir votre projet ?</p></div>
+</div>
+<div class="task"><strong>À produire</strong>Un flyer papier et un pitch oral. Choisissez votre porte-parole. Préparez une présentation de deux minutes maximum, flyer compris, à ajuster selon le nombre de groupes.</div>
+</section>
+<section class="panel" data-step="4" aria-labelledby="s5" hidden>
+<div class="kicker"><span>05 · Présentations</span><span class="duration">10 min</span></div>
+<h2 id="s5" tabindex="-1">Défendez votre projet.</h2>
+<p>Chaque groupe présente son flyer et son pitch. Les autres incarnent les partenaires et financeurs.</p>
+<div class="stack">
+<div class="item"><h3>Pertinence</h3><p>Sur quels besoins identifiés repose ce programme ?</p></div>
+<div class="item"><h3>Cohérence</h3><p>Les séances permettent-elles de développer les compétences visées ?</p></div>
+<div class="item"><h3>Attractivité</h3><p>Les patients auront-ils envie et la possibilité d’y participer ?</p></div>
+<div class="item"><h3>Faisabilité et financement</h3><p>Les ressources sont-elles réalistes ? Que faudrait-il encore documenter ?</p></div>
+</div>
+<div class="task"><strong>À retenir</strong>Notez un point fort et un point à consolider de votre projet.</div>
+</section>
+<section class="panel" data-step="5" aria-labelledby="s6" hidden>
+<div class="kicker"><span>06 · Le partenariat</span><span class="duration">5 min</span></div>
+<h2 id="s6" tabindex="-1">Du coanimateur au partenaire.</h2>
+<p>Visionnez cette courte présentation de la démarche patients partenaires du CHU UCL Namur.</p>
+<div class="video" id="video"></div>
+<p class="small"><a href="https://youtu.be/Vhj37VApUZw" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo sur YouTube</a> · environ 1 min 10</p>
+<p class="quote">Vous avez associé un patient à l’animation. L’avez-vous aussi associé à la conception de votre programme ?</p>
+<p>Un programme construit sans retour des patients reste fragile. Comment savoir s’il répond vraiment à leurs besoins, s’il est accessible et s’il leur donne envie de participer ?</p>
+<div class="task"><strong>Dernière consigne</strong>Sans refaire votre projet, entourez les étapes de conception auxquelles vous pourriez associer des patients partenaires. Choisissez une action concrète à mettre en œuvre pendant l’année d’expérimentation de l’AEC.</div>
+<div class="route"><div>Coanimer<small>Partager l’activité éducative</small></div><i aria-hidden="true">↓</i><div>Coévaluer<small>Apprendre ensemble de l’expérience</small></div><i aria-hidden="true">↓</i><div>Co-construire<small>Décider et concevoir ensemble</small></div></div>
+<p><strong>Le partenariat patient n’est pas une étape supplémentaire : c’est une dimension transversale du projet.</strong></p>
+</section>
+</main>
+<footer class="nav"><div class="nav-inner"><button id="prev" type="button">Précédent</button><span id="counter" aria-live="polite">1 / 6</span><button id="next" type="button">Continuer →</button></div></footer>
+<script>
+(()=>{const panels=[...document.querySelectorAll('.panel')],nav=document.querySelector('.steps'),prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),progress=document.querySelector('.progress');let current=0,unlocked=0;const labels=['Conducteur','Projection','Méthode','Communication','Présentations','Partenariat'];const tabs=labels.map((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label','Étape '+(i+1)+' : '+label);b.addEventListener('click',()=>show(i));nav.append(b);return b});function show(i,focus=true){current=Math.max(0,Math.min(panels.length-1,i));unlocked=Math.max(unlocked,current);panels.forEach((p,j)=>p.hidden=j!==current);tabs.forEach((b,j)=>{b.disabled=j>unlocked;if(j===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});counter.textContent=(current+1)+' / '+panels.length;progress.setAttribute('aria-valuenow',String(current+1));progress.firstElementChild.style.width=((current+1)/panels.length*100)+'%';prev.disabled=current===0;next.textContent=current===panels.length-1?'Revenir au début':'Continuer →';const video=document.getElementById('video');if(current===panels.length-1&&!video.firstChild){const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/Vhj37VApUZw';frame.title='La démarche patients partenaires – CHU UCL Namur';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';video.append(frame)}else if(current!==panels.length-1){video.replaceChildren()}if(focus){window.scrollTo(0,0);panels[current].querySelector('h2').focus({preventScroll:true})}}prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>{if(current===panels.length-1){unlocked=0;show(0)}else show(current+1)});show(0,false)})();
+</script>
+</body>
+</html>
